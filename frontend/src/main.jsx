@@ -1,79 +1,140 @@
-import React,{useState,useEffect,useRef} from 'react';
+import React,{useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
+import {Brand,Icon,Action,Panel,PageHead,Empty,destinations} from './ui';
+import {Overview,Upload,Viewer,Results} from './pages';
+import {Evaluation} from './evaluation';
 import './styles.css';
-const pages=[['Overview','◈'],['Upload MRI','↑'],['MRI viewer','▣'],['Analysis results','≡'],['Evaluation','▥'],['Scan history','◷'],['Responsible AI','ⓘ']];
-const paths={
-'Overview':'M3 10 12 3l9 7v10H3z M9 20v-7h6v7',
-'Upload MRI':'M12 16V4m-5 5 5-5 5 5 M4 16v4h16v-4',
-'MRI viewer':'M4 4h16v16H4z M8 12h8 M12 8v8',
-'Analysis results':'M5 5h14v14H5z M8 9h8 M8 13h8 M8 16h5',
-'Evaluation':'M4 20h16 M7 16v-5 M12 16V5 M17 16V8',
-'Scan history':'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 7v5l4 2',
-'Responsible AI':'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 11v5 M12 8h.01'
-};
-function ScanArtwork(){
- const contours=Array.from({length:13},(_,i)=>{
-  const scale=.28+i*.054;
-  return Array.from({length:121},(_,j)=>{
-   const t=j/120*Math.PI*2;
-   const ripple=1+.045*Math.sin(7*t+i*.35)+.025*Math.cos(11*t-i*.2);
-   const x=140+Math.cos(t)*89*scale*ripple;
-   const y=110+Math.sin(t)*91*scale*ripple;
-   return (j?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
-  }).join(' ')+' Z';
- });
- return <div className="heroart" aria-hidden="true"><svg viewBox="0 0 280 220">
- <defs><radialGradient id="scanGlow"><stop stopColor="#54ddd0" stopOpacity=".22"/><stop offset="1" stopColor="#54ddd0" stopOpacity="0"/></radialGradient><pattern id="scanGrid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#8fe9df" strokeOpacity=".13"/></pattern></defs>
- <rect width="280" height="220" fill="url(#scanGrid)"/><circle cx="140" cy="110" r="108" fill="url(#scanGlow)"/>
- <g fill="none" stroke="#79dcd2" strokeWidth="1.15">{contours.map((d,i)=><path key={i} d={d} opacity={.3+i*.05}/>)}
- <path d="M140 37c-12 18 9 36 0 56s8 37 0 55 3 23 0 37" opacity=".8"/>
- {Array.from({length:6},(_,i)=><path key={i} d={'M'+(134-i*2)+' '+(55+i*18)+' q-24 -12 -44 2 M'+(146+i*2)+' '+(55+i*18)+' q24 -12 44 2'} opacity=".52"/>)}
- <path d="M24 110h22m188 0h22M140 4v18m0 176v18" opacity=".7"/>
- </g><circle cx="175" cy="88" r="12" fill="#75f3df" opacity=".13"/><circle cx="175" cy="88" r="4" fill="#9df6e8"/>
- </svg></div>
+import {downloadReviewPdf} from './report-pdf';
+
+async function request(path,options){
+ let response;
+ try{response=await fetch('/api/'+path,options)}catch{throw Error('Cannot reach NeuroScan. Start the local application and retry.')}
+ let data;
+ try{data=await response.json()}catch{throw Error(response.ok?'Unexpected server response. Restart NeuroScan and refresh.':'Request failed ('+response.status+').')}
+ if(!response.ok)throw Error(typeof data?.detail==='string'?data.detail:'Request failed ('+response.status+').');
+ return data;
 }
-function NavIcon({name}){return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]}/></svg>}
-const LIMIT='Research only • Not a diagnosis • Review every image independently.';
-const MAX_UPLOAD_BYTES=64*1024*1024,MAX_UPLOAD_FILES=256;
-const pct=x=>x==null?'—':(x*100).toFixed(1)+'%';
-const formatMiB=bytes=>(bytes/(1024*1024)).toFixed(1);
-const flag=x=>x===null?'Not analyzed':x?'Flagged':'Unflagged';
-async function request(url,options){const r=await fetch('/api/'+url,options);const j=await r.json();if(!r.ok)throw Error(typeof j.detail==='string'?j.detail:'Request failed');return j}
-function save(name,data,type='application/json'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([typeof data==='string'?data:JSON.stringify(data,null,2)],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-function Title({title,desc,action}){return <div className="title"><div><h1>{title}</h1><p>{desc}</p></div>{action}</div>}
-function Card({children,className=''}){return <section className={'card '+className}>{children}</section>}
-function Stat({name,value,sub}){return <Card className="stat"><small>{name}</small><strong>{value}</strong>{sub&&<small>{sub}</small>}</Card>}
-function Stats({f}){return <div className="stats"><Stat name="Images loaded" value={f?.total??0}/><Stat name="Analyzed" value={f?.analyzed??0}/><Stat name="Flagged for review" value={f?.flagged??0}/><Stat name="Unflagged" value={f?.unflagged??0}/></div>}
+function download(name,data){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function route(){
+ const key=window.location.hash.slice(1);
+ const legacy={'upload-mri':'upload','mri-viewer':'viewer','analysis-results':'results','scan-history':'history','responsible-ai':'responsible'};
+ return destinations.some(d=>d[0]===key)?key:legacy[key]||'overview';
+}
+function Confirm({item,close}){
+ const ref=useRef(null);
+ useEffect(()=>{const el=ref.current;if(item&&!el.open)el.showModal();if(!item&&el.open)el.close()},[item]);
+ return <dialog ref={ref} className="confirm-modal" onCancel={close}>{item&&<>
+  <h2>{item.title}</h2><p>These scans will be removed from the current session.</p>
+  <div className="modal-actions"><Action secondary onClick={close}>Cancel</Action><button className="button danger" onClick={()=>{close();item.run()}}>Remove</button></div>
+ </>}</dialog>;
+}
 function App(){
-const [page,setPage]=useState('Overview'),[status,setStatus]=useState(null),[scans,setScans]=useState([]),[selected,setSelected]=useState(null),[index,setIndex]=useState(0),[filter,setFilter]=useState('all'),[heat,setHeat]=useState(null),[ev,setEv]=useState(null),[messages,setMessages]=useState(''),[pending,setPending]=useState(false),[examples,setExamples]=useState([]),[manual,setManual]=useState({}),[sample,setSample]=useState(0),[search,setSearch]=useState('all');
-const [notes,setNotes]=useState(''),[reviewed,setReviewed]=useState(false),[files,setFiles]=useState([]),[approved,setApproved]=useState(false),[viewOnly,setViewOnly]=useState(false);
-const [sessionEvidence,setSessionEvidence]=useState(null);
-const current=scans.find(x=>x.id===selected);const row=current?.slices[index],totalUploadBytes=files.reduce((total,file)=>total+file.size,0);
-const cursor=useRef({});cursor.current={selected,index,page};
-useEffect(()=>{request('status').then(setStatus).catch(e=>setMessages(e.message));request('examples').then(setExamples).catch(()=>{});request('evaluation').then(x=>setEv(x.evaluation)).catch(()=>{})},[]);
-useEffect(()=>{request('summary-evidence').then(x=>setSessionEvidence(x.evidence)).catch(()=>{})},[]);
-function go(p){if(p==='Upload MRI'){setViewOnly(false);setApproved(false);setFiles([])}setPage(p);setMessages('')}
-function selectScan(s){setSelected(s.id);setIndex(0);setHeat(null);setFilter('all');setNotes(s.notes||'');setReviewed(!!s.reviewed);go('MRI viewer')}
-function addScan(s){setScans(old=>[...old,s].slice(-4));selectScan(s)}
-async function run(fn){setPending(true);setMessages('');try{await fn()}catch(e){setMessages(e.message)}finally{setPending(false)}}
-async function upload(){if(files.length>MAX_UPLOAD_FILES){setMessages('Select no more than 256 files.');return}if(totalUploadBytes>MAX_UPLOAD_BYTES){setMessages('Combined upload exceeds 64 MiB. Remove files before uploading.');return}if(!approved||!files.length){setMessages('Select files and confirm permitted data.');return}const body=new FormData();files.forEach(f=>body.append('files',f));body.append('approved','true');body.append('view_only',String(viewOnly));await run(async()=>addScan(await request('scans',{method:'POST',body})))}
-function step(i){setIndex(Math.max(0,Math.min(current.slices.length-1,i)));setHeat(null)}
-async function explain(){if(heat){setHeat(null);return}const id=selected,i=index;await run(async()=>{const h=await request('scans/'+id+'/explain/'+(i+1),{method:'POST'});if(cursor.current.selected===id&&cursor.current.index===i)setHeat(h.heat)})}
-function review(){setScans(old=>old.map(s=>s.id===selected?{...s,notes,reviewed}:s));setMessages('Session review saved.')}
-function report(){save('NeuroScan-review.json',{scan:current.source,model_id:current.model_id,threshold:current.threshold,facts:current.facts,summary:current.summary,images:current.slices.map(({image,...r})=>r),human_review:{notes,reviewed},disclaimer:current.disclaimer})}
-function empty(){return <Card className="empty"><h2>No active scan</h2><p>Upload an official research image or open a held-out example.</p><button className="primary" onClick={()=>go('Upload MRI')}>Load MRI</button></Card>}
-function table(rows){return rows.length?<div className="tablewrap"><table><thead><tr><th>Image</th><th>Model score</th><th>Review</th></tr></thead><tbody>{rows.map(r=><tr key={r.index}><td>Image {r.index}</td><td>{r.score?.toFixed(3)??'—'}</td><td><button onClick={()=>{step(r.index-1);go('MRI viewer')}}>Inspect</button></td></tr>)}</tbody></table></div>:<p>No images in this category.</p>}
-async function remove(id){await run(async()=>{await request('scans/'+id,{method:'DELETE'});setScans(s=>s.filter(x=>x.id!==id));if(id===selected){setSelected(null);setHeat(null)}})}
-const es=ev?.samples[sample], mr=manual[es?.id]||{}, setMR=(patch)=>setManual(old=>({...old,[es.id]:{...(old[es.id]||{}),...patch}}));
-return <div className="app"><aside><div className="brand"><div className="symbol">N<span>+</span></div><div>NeuroScan <b>AI</b><small>STUDIO WORKSPACE</small></div></div><div className="navlabel">WORKSPACE</div>{pages.map(([p,g])=><button key={p} aria-label={p} aria-current={page===p?'page':undefined} className={'nav '+(page===p?'active':'')} onClick={()=>go(p)}><i><NavIcon name={p}/></i><span>{p}</span></button>)}<div className="sidebottom"><span className="online"/>Local session<small>Research workspace</small></div></aside><div className="shell"><header><span className="breadcrumb">Workspace <span className="crumbsep">/</span> <b>{page}</b></span><span className={'pill '+(status?.model?'good':'warn')}>{status?.model?'● Model ready':'○ Model not configured'}</span></header><main>
-{messages&&<div role="status" className="notice">{messages}</div>}
-{page==='Overview'&&<><Title title="Review workspace" desc="MRI analysis and model validation in one place." action={<button className="primary" onClick={()=>go('Upload MRI')}>+ New review</button>}/><div className="hero"><div><span className="eyebrow"><span className="eyedot"/> AI-ASSISTED REVIEW</span><h2>Precision in every image.</h2><p>Explore MRI images, review model outputs, and document independent verification in one workspace.</p><button onClick={()=>go('Upload MRI')}>Start review →</button></div><ScanArtwork/></div><Stats f={current?.facts}/><div className="two"><Card><h2>Current review</h2>{current?<><p>{current.source} · {current.facts.total} images</p><button onClick={()=>go('MRI viewer')}>Continue review</button></>:<><p>No scan selected. Begin with an official held-out image or upload MRI files.</p><button onClick={()=>go('Upload MRI')}>Open upload</button></>}</Card><Card><h2>Model evidence</h2>{ev?<><p>Held-out image-level evaluation · {ev.metrics.n} images</p><div className="mini"><strong>{pct(ev.metrics.f1)}</strong><span>F1 score</span></div><button onClick={()=>go('Evaluation')}>View evaluation</button></>:<p>No model evidence loaded.</p>}</Card></div><div className="notice">{LIMIT}</div></>}
-{page==='Upload MRI'&&<><Title title="Upload MRI" desc="Only organizer-approved, de-identified research data."/><Card><h2>Import image series</h2><div className="drop"><span className="uploadicon">⇧</span><h3>Choose MRI images or a volume</h3><p>JPEG, PNG, TIFF, BMP, NIfTI-1, de-identified DICOM</p><input type="file" multiple accept=".jpg,.jpeg,.png,.bmp,.tif,.tiff,.nii,.gz,.dcm" onChange={e=>setFiles(Array.from(e.target.files))}/><small aria-live="polite">{files.length} of 256 files selected · {formatMiB(totalUploadBytes)} of 64 MiB</small></div><label className="check"><input type="checkbox" checked={approved} onChange={e=>setApproved(e.target.checked)}/> I confirm these are permitted open research images without personal identifiers.</label><label className="check"><input type="checkbox" checked={viewOnly} onChange={e=>setViewOnly(e.target.checked)}/> Viewer only (skip model and produce no scores)</label><button className="primary" disabled={pending} onClick={upload}>{pending?'Processing…':'Load and analyze'}</button><p className="hint">Analysis runs on each image by default. Files are ordered by filename; verify the sequence. The model was trained on dataset JPEGs and is not validated for other scanners or raw medical volumes.</p></Card><Card><h2>Official held-out examples</h2><p>These independent dataset images are from the held-out split. Each is a single image, not a patient scan.</p><div className="examples">{examples.map(x=><button key={x.id} disabled={pending} onClick={()=>run(async()=>addScan(await request('examples/'+x.id,{method:'POST'})))}><b>{x.source_class.replace('notumor','no tumor')}</b><small>Open held-out example →</small></button>)}</div></Card></>}
-{page==='MRI viewer'&&(!current?empty():<><Title title="MRI viewer" desc={current.source} action={<button onClick={()=>go('Analysis results')}>Analysis results →</button>}/><div className="viewergrid"><Card><div className="canvas"><div className="imagewrap"><img src={row.image} alt={'MRI image '+row.index}/>{heat&&<div className="overlay">{heat.flat().map((v,i)=><span key={i} style={{background:'rgba(255,110,30,'+Math.min(.85,v/(Math.max(...heat.flat())||1)*.85)+')'}}/>)}</div>}</div></div><input className="range" aria-label="Select MRI image" type="range" min="0" max={current.slices.length-1} value={index} onChange={e=>step(+e.target.value)}/><div className="actions"><button disabled={!index} onClick={()=>step(index-1)}>Previous</button><span>Image {row.index} / {current.slices.length}</span><button disabled={index===current.slices.length-1} onClick={()=>step(index+1)}>Next</button></div></Card><Card><h2>Image assessment</h2><span className={'pill '+(row.flag?'warn':'good')}>{flag(row.flag)}</span><div className="score">{row.score==null?'—':row.score.toFixed(3)}</div><p>Uncalibrated classifier score · threshold {current.threshold?.toFixed(2)??'—'}.</p><button disabled={pending||row.score==null} onClick={explain}>{pending?'Calculating…':heat?'Hide explanation':'Show model explanation'}</button><p className="hint">Occlusion map shows sensitivity of the score, not confirmed lesion location.</p>{row.quality_notes?.map(note=><p className="hint" key={note}>{note}</p>)}<div className="notice">{LIMIT}</div></Card></div><Card><div className="title"><h2>Image navigation</h2><div className="actions">{['all','flagged','unflagged'].map(f=><button className={filter===f?'primary':''} key={f} onClick={()=>setFilter(f)}>{f}</button>)}</div></div><div className="strip">{current.slices.filter(r=>filter==='all'||(filter==='flagged'?r.flag===true:r.flag===false)).map(r=><button key={r.index} className={'thumb '+(r.flag?'flagged ':'')+(r.index===row.index?'selected':'')} onClick={()=>step(r.index-1)}><img src={r.image} alt=""/><span>{r.index}</span></button>)}</div></Card></>)}
-{page==='Analysis results'&&(!current?empty():<><Title title="Analysis results" desc={current.source} action={<button onClick={report}>Download review report ↓</button>}/><Stats f={current.facts}/><Card><h2>AI-assisted draft summary</h2><p>{current.summary}</p><small>Grounded in model output; generated without unrestricted clinical text generation.</small></Card><div className="two"><Card><h2>Flagged images</h2>{table(current.slices.filter(x=>x.flag===true))}</Card><Card><h2>Unflagged images</h2>{table(current.slices.filter(x=>x.flag===false))}</Card></div><Card><h2>Human review</h2><label>Review notes (no personal data)<textarea value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Record independent verification…"/></label><label className="check"><input type="checkbox" checked={reviewed} onChange={e=>setReviewed(e.target.checked)}/> I independently reviewed all images.</label><button className="primary" onClick={review}>Save session review</button></Card></>)}
-{page==='Evaluation'&&<><Title title="Model evaluation" desc="Measured held-out test results and summary quality." action={<button disabled={!ev} onClick={()=>save('NeuroScan-evaluation.json',{...ev,manual_reviews:manual,recorded_llm_review:sessionEvidence})}>Export evidence ↓</button>}/>{!ev?<Card><p>No matching evaluation artifact.</p></Card>:<><div className="notice">Image-level testing only: patient or scan identifiers are not available, so patient-level independence cannot be verified.</div><div className="stats">{['precision','recall','f1','accuracy'].map(k=><Stat key={k} name={k.toUpperCase()} value={pct(ev.metrics[k])}/>)}</div><div className="two"><Card><h2>Confusion matrix</h2><div className="matrix"><div/><small>Flagged</small><small>Unflagged</small><small>Tumor label</small><div className="cell green">{ev.metrics.tp}<small>True positive</small></div><div className="cell orange">{ev.metrics.fn}<small>False negative</small></div><small>No-tumor label</small><div className="cell orange">{ev.metrics.fp}<small>False positive</small></div><div className="cell green">{ev.metrics.tn}<small>True negative</small></div></div></Card><Card><h2>Method & provenance</h2><p>{ev.method}</p><small>Dataset commit: {ev.metadata.commit.slice(0,12)} · threshold {ev.threshold.toFixed(2)}</small>{Object.entries(ev.metadata.counts).map(([s,c])=><div className="split" key={s}><span>{s}</span><b>{Object.values(c).reduce((a,b)=>a+b,0)} images</b></div>)}</Card></div><Card><h2>Performance by source class</h2><div className="classbars">{Object.entries(ev.subgroups).map(([k,m])=><div key={k}><div className="split"><span>{k}</span><b>{pct(m.accuracy)} · {m.n} images</b></div><div className="bar"><i style={{width:pct(m.accuracy)}}/></div></div>)}</div><p className="hint">Class-level results do not establish scanner, demographic or clinical fairness.</p></Card><Card><div className="title"><h2>Held-out predictions</h2><select value={search} onChange={e=>setSearch(e.target.value)}><option value="all">All predictions</option><option value="fp">False positive</option><option value="fn">False negative</option><option value="tp">True positive</option><option value="tn">True negative</option></select></div><div className="tablewrap"><table><thead><tr><th>Dataset image</th><th>Label</th><th>Prediction</th><th>Score</th></tr></thead><tbody>{ev.details.filter(x=>search==='all'||search===(x.flag?(x.label?'tp':'fp'):(x.label?'fn':'tn'))).map(x=><tr key={x.path}><td>{x.path.split('/').pop()}</td><td>{x.source_class}</td><td>{flag(x.flag)}</td><td>{x.score.toFixed(3)}</td></tr>)}</tbody></table></div></Card>{es&&<Card><h2>Summary rubric · v{ev.rubric_version}</h2><label>Held-out sample <select value={sample} onChange={e=>setSample(+e.target.value)}>{ev.samples.map((s,i)=><option key={s.id} value={i}>{s.id}</option>)}</select></label><p>{es.summary}</p><p className="hint">Reference: {es.facts.flagged} flagged / {es.facts.total} analyzed image(s). Actual class label: {es.reference_label?'tumor-associated':'no tumor'}.</p><div className="rubric"><b>Criterion</b><b>Human</b><b>LLM</b>{Object.entries(ev.rubric).map(([k,v])=><React.Fragment key={k}><div><b>{k.replaceAll('_',' ')}</b><small>{v}</small></div><select value={mr.scores?.[k]??''} onChange={e=>setMR({scores:{...(mr.scores||{}),[k]:e.target.value===''?null:+e.target.value}})}><option value="">—</option>{[0,1,2].map(n=><option key={n}>{n}</option>)}</select><span>{mr.judge?.scores[k]??'—'}</span></React.Fragment>)}</div><p>Agreement: {mr.judge&&Object.keys(ev.rubric).every(k=>mr.scores?.[k]!=null)?Object.keys(ev.rubric).filter(k=>mr.scores[k]===mr.judge.scores[k]).length+'/5':'Pending both reviews'}</p><p>{mr.judge?.rationale}</p><label>Disagreements and rubric changes<textarea value={mr.notes||''} onChange={e=>setMR({notes:e.target.value})}/></label><button disabled={pending} onClick={()=>run(async()=>setMR({judge:await request('judge/'+es.id,{method:'POST'})}))}>{pending?'Judging…':'Run local Ollama judge'}</button><p className="hint">0 fail · 1 partial · 2 pass. Export evidence before closing the browser.</p></Card>}</>}</>}
-{page==='Evaluation'&&sessionEvidence&&es&&(()=>{const entry=sessionEvidence.samples.find(s=>s.id===es.id);return entry&&<Card><h2>Recorded LLM review</h2><p>{sessionEvidence.judge}</p><p>{sessionEvidence.method}</p><div className="split"><span>Sample</span><b>{entry.id}</b></div>{Object.entries(entry.scores).map(([k,v])=><div className="split" key={k}><span>{k.replaceAll('_',' ')}</span><b>{v}/2</b></div>)}<p>{entry.rationale}</p><p className="hint">{sessionEvidence.limitations}</p><p>Independent human review remains pending.</p></Card>})()}{page==='Scan history'&&<><Title title="Scan history" desc="Temporary browser session, up to four scans." action={<button disabled={pending} onClick={()=>run(async()=>{await Promise.all(scans.map(s=>request('scans/'+s.id,{method:'DELETE'})));setScans([]);setSelected(null)})}>Clear all</button>}/><Card>{scans.length?<table><thead><tr><th>Scan</th><th>Images</th><th>Status</th><th>Actions</th></tr></thead><tbody>{scans.map(s=><tr key={s.id}><td>{s.source}</td><td>{s.facts.total}</td><td>{s.reviewed?'Human reviewed':s.facts.analyzed?'Analyzed':'Viewer only'}</td><td><button onClick={()=>selectScan(s)}>Open</button> <button onClick={()=>remove(s.id)}>Delete</button></td></tr>)}</tbody></table>:<p>No scans in this session.</p>}</Card></>}
-{page==='Responsible AI'&&<><Title title="Responsible AI" desc="Intended use, boundaries and accountability."/><div className="notice">{LIMIT}</div><Card><h2>Intended use</h2><p>{status?.disclaimer||LIMIT}</p><h2>Dataset and model</h2><p>Official Mars Shot X dataset: glioma, meningioma, pituitary, no-tumor JPEGs. Binary labels map the first three folders to tumor-associated; no-tumor is negative. The model cannot diagnose tumor type, detect all abnormalities or locate lesions.</p><h2>Data protection</h2><p>Local loopback API, no external image upload or database. Processed images are held in memory for up to one hour, with deletion and four-scan capacity; multipart parsing may temporarily spool files to OS storage. Use only approved de-identified images; inspect burned-in identifiers.</p><h2>Human verification</h2><p>Review every image. Scores are uncalibrated. Evaluation uses image-group holdout; patient-level independence cannot be verified. Record manual rubric results and disagreements.</p></Card></>}
-</main><footer>NeuroScan AI · Research prototype · Local workspace · No clinical diagnosis</footer></div></div>
+ const [collapsed,setCollapsed]=useState(()=>window.matchMedia('(max-width: 760px)').matches);
+ const [page,setPage]=useState(route),[status,setStatus]=useState(null),[connection,setConnection]=useState('loading');
+ const [ev,setEv]=useState(null),[evaluationState,setEvaluationState]=useState('loading'),[manual,setManual]=useState({}),[evidence,setEvidence]=useState(null);
+ const [scans,setScans]=useState([]),[selected,setSelected]=useState(null),[index,setIndex]=useState(0),[heat,setHeat]=useState(null),[explaining,setExplaining]=useState(false),[explainError,setExplainError]=useState('');
+ const [files,setFiles]=useState([]),[approved,setApproved]=useState(false),[viewOnly,setViewOnly]=useState(false),[pending,setPending]=useState(false);
+ const [notes,setNotes]=useState(''),[reviewed,setReviewed]=useState(false),[notice,setNotice]=useState(''),[dialog,setDialog]=useState(null);
+ const cursor=useRef({});cursor.current={selected,index};
+ const current=scans.find(s=>s.id===selected);
+ function connect(){
+  setConnection('loading');
+  request('status').then(s=>{setStatus(s);setConnection('ready')}).catch(()=>setConnection('offline'));
+ }
+ function loadEvaluation(){
+  setEvaluationState('loading');
+  request('evaluation').then(x=>{setEv(x.evaluation);setEvaluationState(x.evaluation?'ready':'unavailable')}).catch(()=>setEvaluationState('error'));
+ }
+ useEffect(()=>{connect();loadEvaluation();request('summary-evidence').then(x=>setEvidence(x.evidence)).catch(()=>{})},[]);
+ useEffect(()=>{
+  const pop=()=>{setPage(route());setNotice('');window.scrollTo(0,0)};
+  window.addEventListener('popstate',pop);return ()=>window.removeEventListener('popstate',pop);
+ },[]);
+ function go(dest,i){
+  if(dest==='viewer'&&Number.isInteger(i)){const max=Math.max(0,(current?.slices?.length||1)-1);setIndex(Math.max(0,Math.min(max,i)));setHeat(null);setExplainError('')}
+  if(dest==='upload'&&page!=='upload'){setFiles([]);setApproved(false);setViewOnly(false)}
+  if(dest==='evaluation'&&evaluationState!=='ready')loadEvaluation();
+  if(dest!==page)window.history.pushState(null,'','#'+dest);
+  setPage(dest);setNotice('');window.scrollTo(0,0);
+ }
+ function selectScan(s,dest='viewer'){
+  setSelected(s.id);setIndex(0);setHeat(null);setExplainError('');setNotes(s.notes||'');setReviewed(!!s.reviewed);go(dest);
+ }
+ function choose(list){
+  const incoming=Array.from(list||[]);
+  if(incoming.some(f=>!/\.(jpe?g|png|bmp|tiff?|nii|nii\.gz|dcm)$/i.test(f.name))){setNotice('Unsupported file type. Choose an MRI image, NIfTI or DICOM file.');return}
+  const next=[...files];for(const f of incoming)if(!next.some(x=>x.name===f.name&&x.size===f.size&&x.lastModified===f.lastModified))next.push(f);
+  if(next.length>256||next.reduce((n,f)=>n+f.size,0)>64*1024*1024){setNotice('Choose at most 256 files totaling 64 MiB.');return}
+  setFiles(next);setNotice('');
+ }
+ async function upload(){
+  if(!files.length||!approved||pending)return;
+  const body=new FormData();files.forEach(f=>body.append('files',f));body.append('approved','true');body.append('view_only',String(viewOnly));
+  setPending(true);setNotice('');
+  try{
+   const s=await request('scans',{method:'POST',body});
+   setScans(old=>[...old,s].slice(-4));selectScan(s,viewOnly?'viewer':'results');
+  }catch(e){setNotice(e.message)}finally{setPending(false)}
+ }
+ function step(i){if(!current)return;setIndex(Math.max(0,Math.min(current.slices.length-1,i)));setHeat(null);setExplainError('')}
+ async function explain(){
+  setExplainError('');if(heat){setHeat(null);return}
+  const id=selected,i=index;setExplaining(true);
+  try{const h=await request('scans/'+id+'/explain/'+(i+1),{method:'POST'});if(cursor.current.selected===id&&cursor.current.index===i)setHeat(h.heat)}
+  catch(e){setExplainError(e.message+' Reload the scan if the session expired.')}finally{setExplaining(false)}
+ }
+ function saveReview(){if(!current)return;setScans(old=>old.map(s=>s.id===selected?{...s,notes,reviewed}:s));setNotice('Session review saved.')}
+ function exportReport(){
+  if(!current)return;
+  download('NeuroScan-review.json',{scan:current.source,model_id:current.model_id,threshold:current.threshold,facts:current.facts,summary:current.summary,images:current.slices.map(({image,...r})=>r),human_review:{notes,reviewed},disclaimer:current.disclaimer});
+ }
+ async function check(id){
+  setPending(true);setNotice('');
+  try{return await request('check-summary/'+id,{method:'POST'})}catch(e){setNotice(e.message);return null}finally{setPending(false)}
+ }
+ async function remove(ids){
+  setPending(true);setNotice('');
+  try{
+   await Promise.all(ids.map(id=>request('scans/'+id,{method:'DELETE'})));
+   setScans(old=>old.filter(s=>!ids.includes(s.id)));
+   if(ids.includes(selected)){setSelected(null);setIndex(0);setHeat(null);setExplainError('');setNotes('');setReviewed(false)}
+  }catch(e){setNotice(e.message)}finally{setPending(false)}
+ }
+ return <div className={"app-frame sidebar-layout"+(collapsed?" sidebar-collapsed":"")}>
+  <a href="#main-content" className="skip-link" onClick={e=>{e.preventDefault();document.getElementById('main-content')?.focus()}}>Skip to content</a>
+  <header className="app-header"><div className="header-inner">
+   <div className="sidebar-top"><button className="brand-button" onClick={()=>go('overview')} aria-label="NeuroScan overview"><Brand/></button>
+    <button className="sidebar-toggle" aria-label={collapsed?"Expand sidebar":"Collapse sidebar"} title={collapsed?"Expand sidebar":"Collapse sidebar"} aria-expanded={!collapsed} aria-controls="studio-navigation" onClick={()=>setCollapsed(!collapsed)}><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/><path d={collapsed?"m13 9 3 3-3 3":"m16 9-3 3 3 3"}/></svg></button></div>
+   <nav id="studio-navigation" className="main-nav" aria-label="Main navigation">
+    {destinations.map(([key,name,icon])=><button key={key} title={name} aria-label={name} className={page===key?'nav-selected':''} aria-current={page===key?'page':undefined} onClick={()=>go(key)}><Icon name={icon} size={17}/><span>{name}</span></button>)}
+   </nav>
+  </div></header>
+  <main id="main-content" tabIndex={-1} className="workspace">
+   {connection==='offline'&&<div className="alert" role="alert">Local server unavailable. <button onClick={connect}>Reconnect</button></div>}
+   {notice&&<div className="alert" role="status">{notice}<button className="icon-button" aria-label="Dismiss message" onClick={()=>setNotice('')}><Icon name="close" size={16}/></button></div>}
+   {page==='overview'&&<Overview {...{current,scans,ev,go}}/>}
+   {page==='upload'&&<Upload {...{files,choose,approved,setApproved,viewOnly,setViewOnly,upload,pending}} ready={connection==='ready'} remove={i=>setFiles(old=>old.filter((_,j)=>j!==i))}/>}
+   {page==='viewer'&&<Viewer scan={current} {...{index,step,heat,explain,explaining,go}} error={explainError}/>}
+   {page==='results'&&<Results scan={current} {...{go,notes,setNotes,reviewed,setReviewed,saveReview,exportReport,exportPdf:()=>current&&downloadReviewPdf(current,notes,reviewed)}}/>}
+   {page==='evaluation'&&<Evaluation {...{ev,manual,setManual,check,pending,evidence}} state={evaluationState} retry={loadEvaluation} exportEvidence={()=>{if(ev)download('NeuroScan-evaluation.json',{...ev,manual_reviews:manual,recorded_llm_review:evidence})}}/>}
+   {page==='history'&&<>
+    <PageHead eyebrow="WORKSPACE / HISTORY" title="Scan history" description="Temporary scans in this browser session." actions={<Action secondary disabled={!scans.length||pending} onClick={()=>setDialog({title:'Clear session history?',run:()=>remove(scans.map(s=>s.id))})}>Clear all</Action>}/>
+    {scans.length?<Panel title="Session scans" subtitle={scans.length+' of 4 scan slots used'}><div className="table-scroll"><table><thead><tr><th>Scan</th><th>Images</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+     {scans.map(s=><tr key={s.id}><td>{s.source}</td><td>{s.facts.total}</td><td><span className="badge">{s.reviewed?'Reviewed':s.facts.analyzed?'Analyzed':'Viewer only'}</span></td><td><div className="table-actions"><button onClick={()=>selectScan(s)}>Open</button><button disabled={pending} onClick={()=>setDialog({title:'Remove scan?',run:()=>remove([s.id])})}>Remove</button></div></td></tr>)}
+    </tbody></table></div></Panel>:<Empty icon="clock" title="No session scans" description="Imported scans will appear here." action={<Action icon="upload" onClick={()=>go('upload')}>Import MRI</Action>}/>}
+   </>}
+   {page==='responsible'&&<>
+    <PageHead eyebrow="RESEARCH / RESPONSIBLE USE" title="Responsible AI" description="Intended use, limitations and independent verification."/>
+    <div className="responsible-grid">
+     {[['Intended use',status?.disclaimer||'Research only. Scores are not diagnoses. Independently review every image.'],['Model limitations','The classifier was trained on image-level tumor-associated labels. It cannot identify lesion boundaries, diagnose a condition or detect every abnormality.'],['Data handling','Use approved, de-identified research images only. Scans are held temporarily in local memory. Check images for burned-in identifiers.'],['Evaluation scope','Held-out testing is image-level. Patient-level independence and clinical performance have not been established.']].map(([title,desc])=><Panel key={title} title={title}><p>{desc}</p></Panel>)}
+    </div>
+   </>}
+  </main>
+  <footer className="app-footer"><span>NeuroScan Research Studio</span><span>Research use only · Independent review required</span></footer>
+  <Confirm item={dialog} close={()=>setDialog(null)}/>
+ </div>;
 }
 createRoot(document.getElementById('root')).render(<App/>);

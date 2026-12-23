@@ -1,0 +1,30 @@
+[
+  {
+    "id": "glioma",
+    "source_class": "glioma",
+    "file": "glioma.jpg",
+    "original_path": "Training/glioma/Tr-gl_0042.jpg",
+    "source_commit": "35877710cd66c2dfb1cf577fdd0c3b4a61b1d083"
+  },
+  {
+    "id": "meningioma",
+    "source_class": "meningioma",
+    "file": "meningioma.jpg",
+    "original_path": "Training/meningioma/Tr-meTr_0006.jpg",
+    "source_commit": "35877710cd66c2dfb1cf577fdd0c3b4a61b1d083"
+  },
+  {
+    "id": "pituitary",
+    "source_class": "pituitary",
+    "file": "pituitary.jpg",
+    "original_path": "Training/pituitary/Tr-piTr_0000.jpg",
+    "source_commit": "35877710cd66c2dfb1cf577fdd0c3b4a61b1d083"
+  },
+  {
+    "id": "notumor",
+    "source_class": "notumor",
+    "file": "notumor.jpg",
+    "original_path": "Training/notumor/Tr-noTr_0005.jpg",
+    "source_commit": "35877710cd66c2dfb1cf577fdd0c3b4a61b1d083"
+  }
+]

@@ -34,6 +34,7 @@ function Confirm({item,close}){
 function App(){
  const [collapsed,setCollapsed]=useState(()=>window.matchMedia('(max-width: 760px)').matches);
  const [page,setPage]=useState(route),[status,setStatus]=useState(null),[connection,setConnection]=useState('loading');
+ const [examples,setExamples]=useState([]);
  const [ev,setEv]=useState(null),[evaluationState,setEvaluationState]=useState('loading'),[manual,setManual]=useState({}),[evidence,setEvidence]=useState(null);
  const [scans,setScans]=useState([]),[selected,setSelected]=useState(null),[index,setIndex]=useState(0),[heat,setHeat]=useState(null),[explaining,setExplaining]=useState(false),[explainError,setExplainError]=useState('');
  const [files,setFiles]=useState([]),[approved,setApproved]=useState(false),[viewOnly,setViewOnly]=useState(false),[pending,setPending]=useState(false);
@@ -48,7 +49,7 @@ function App(){
   setEvaluationState('loading');
   request('evaluation').then(x=>{setEv(x.evaluation);setEvaluationState(x.evaluation?'ready':'unavailable')}).catch(()=>setEvaluationState('error'));
  }
- useEffect(()=>{connect();loadEvaluation();request('summary-evidence').then(x=>setEvidence(x.evidence)).catch(()=>{})},[]);
+ useEffect(()=>{connect();loadEvaluation();request('examples').then(setExamples).catch(()=>{});request('summary-evidence').then(x=>setEvidence(x.evidence)).catch(()=>{})},[]);
  useEffect(()=>{
   const pop=()=>{setPage(route());setNotice('');window.scrollTo(0,0)};
   window.addEventListener('popstate',pop);return ()=>window.removeEventListener('popstate',pop);
@@ -69,6 +70,14 @@ function App(){
   const next=[...files];for(const f of incoming)if(!next.some(x=>x.name===f.name&&x.size===f.size&&x.lastModified===f.lastModified))next.push(f);
   if(next.length>256||next.reduce((n,f)=>n+f.size,0)>64*1024*1024){setNotice('Choose at most 256 files totaling 64 MiB.');return}
   setFiles(next);setNotice('');
+ }
+ async function openExample(id){
+  if(pending)return;
+  setPending(true);setNotice('');
+  try{
+   const s=await request('examples/'+encodeURIComponent(id),{method:'POST'});
+   setScans(old=>[...old,s].slice(-4));selectScan(s,'viewer');
+  }catch(e){setNotice(e.message)}finally{setPending(false)}
  }
  async function upload(){
   if(!files.length||!approved||pending)return;
@@ -116,7 +125,7 @@ function App(){
    {connection==='offline'&&<div className="alert" role="alert">Local server unavailable. <button onClick={connect}>Reconnect</button></div>}
    {notice&&<div className="alert" role="status">{notice}<button className="icon-button" aria-label="Dismiss message" onClick={()=>setNotice('')}><Icon name="close" size={16}/></button></div>}
    {page==='overview'&&<Overview {...{current,scans,ev,go}}/>}
-   {page==='upload'&&<Upload {...{files,choose,approved,setApproved,viewOnly,setViewOnly,upload,pending}} ready={connection==='ready'} remove={i=>setFiles(old=>old.filter((_,j)=>j!==i))}/>}
+   {page==='upload'&&<Upload {...{files,choose,approved,setApproved,viewOnly,setViewOnly,upload,pending,examples,openExample}} ready={connection==='ready'} remove={i=>setFiles(old=>old.filter((_,j)=>j!==i))}/>}
    {page==='viewer'&&<Viewer scan={current} {...{index,step,heat,explain,explaining,go}} error={explainError}/>}
    {page==='results'&&<Results scan={current} {...{go,notes,setNotes,reviewed,setReviewed,saveReview,exportReport,exportPdf:()=>current&&downloadReviewPdf(current,notes,reviewed)}}/>}
    {page==='evaluation'&&<Evaluation {...{ev,manual,setManual,check,pending,evidence}} state={evaluationState} retry={loadEvaluation} exportEvidence={()=>{if(ev)download('NeuroScan-evaluation.json',{...ev,manual_reviews:manual,recorded_llm_review:evidence})}}/>}

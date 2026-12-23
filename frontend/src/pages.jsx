@@ -31,10 +31,14 @@ export function Overview({current,scans,ev,go}){
  </>;
 }
 
-export function Upload({files,choose,remove,approved,setApproved,viewOnly,setViewOnly,upload,pending,ready,error}){
+export function Upload({files,choose,remove,approved,setApproved,viewOnly,setViewOnly,upload,pending,ready,error,examples=[],openExample}){
  const input=React.useRef(null),[drag,setDrag]=useState(false);
  return <>
   <PageHead eyebrow="WORKSPACE / IMPORT" title="Import MRI series" description="Upload approved, de-identified research images for local processing."/>
+  {examples.length>0&&<Panel title="Explore official examples" subtitle="Open a bundled held-out image to explore the viewer and model sensitivity." className="example-panel">
+   <div className="example-list">{examples.map(item=><button key={item.id} disabled={pending||!ready} onClick={()=>openExample(item.id)}><Icon name="scan" size={18}/><span>{item.source_class}</span><Icon name="arrow" size={16}/></button>)}</div>
+   <p className="fine-print">These are held-out research images. Scores require independent review.</p>
+  </Panel>}
   <div className="import-grid">
    <Panel title="Select files" subtitle="Add one image, a slice series or a volume.">
     <div className={'dropzone '+(drag?'dragging':'')} onDragOver={e=>{e.preventDefault();setDrag(true)}} onDragLeave={()=>setDrag(false)} onDrop={e=>{e.preventDefault();setDrag(false);if(!pending)choose(e.dataTransfer.files)}}>
@@ -57,15 +61,44 @@ export function Upload({files,choose,remove,approved,setApproved,viewOnly,setVie
  </>;
 }
 
-function Sensitivity({heat}){
+const sensitivityPalettes={
+ default:[[0,35,50,255],[.25,0,125,255],[.5,0,230,150],[.75,255,225,0],[1,255,35,20]],
+ glioma:[[0,30,45,240],[.25,0,140,255],[.5,0,230,170],[.75,255,215,0],[1,255,35,20]],
+ meningioma:[[0,70,35,190],[.25,130,65,245],[.5,220,75,215],[.75,255,125,95],[1,255,225,80]],
+ pituitary:[[0,0,90,145],[.25,0,175,175],[.5,45,220,105],[.75,205,235,35],[1,255,125,20]],
+ notumor:[[0,35,65,160],[.25,35,125,220],[.5,65,190,235],[.75,145,225,250],[1,235,250,255]]
+};
+export function Sensitivity({heat,palette='default'}){
+ const canvas=React.useRef(null);
  const peak=heat?Math.max(0,...heat.flat()):0;
- return heat&&peak>=.005?<svg className="heat-overlay" viewBox="0 0 8 8" preserveAspectRatio="none" aria-hidden="true">{heat.flatMap((line,y)=>line.map((v,x)=>v>=Math.max(.005,peak*.6)?<rect key={x+'-'+y} x={x+.02} y={y+.02} width=".96" height=".96" fill="#ffac42" fillOpacity=".32" stroke="#ffd082" strokeWidth="1.7" vectorEffect="non-scaling-stroke"/>:null))}</svg>:null;
+ React.useEffect(()=>{
+  const ctx=canvas.current?.getContext('2d');
+  if(!ctx||!heat?.length||!heat[0]?.length||peak<.005)return;
+  const size=256, pixels=ctx.createImageData(size,size), rows=heat.length, cols=heat[0].length;
+  const stops=sensitivityPalettes[palette]||sensitivityPalettes.default;
+  const clamp=(v,max)=>Math.max(0,Math.min(max,v));
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+   const gx=clamp((x+.5)*cols/size-.5,cols-1),gy=clamp((y+.5)*rows/size-.5,rows-1);
+   const x0=Math.floor(gx),y0=Math.floor(gy),x1=Math.min(x0+1,cols-1),y1=Math.min(y0+1,rows-1);
+   const dx=gx-x0,dy=gy-y0;
+   const v=(heat[y0][x0]*(1-dx)+heat[y0][x1]*dx)*(1-dy)+(heat[y1][x0]*(1-dx)+heat[y1][x1]*dx)*dy;
+   const t=clamp(v/peak,1);
+   let k=0;while(k<stops.length-2&&t>stops[k+1][0])k++;
+   const lo=stops[k],hi=stops[k+1],mix=(t-lo[0])/(hi[0]-lo[0]),i=(y*size+x)*4;
+   for(let c=1;c<=3;c++)pixels.data[i+c-1]=Math.round(lo[c]+mix*(hi[c]-lo[c]));
+   pixels.data[i+3]=Math.round(255*(.22+.43*t));
+  }
+  ctx.putImageData(pixels,0,0);
+ },[heat,peak,palette]);
+ return heat&&peak>=.005?<canvas ref={canvas} className="heat-overlay" width="256" height="256" aria-hidden="true"/>:null;
 }
 export function Viewer({scan,index,step,heat,explain,explaining,error,go}){
  const [compare,setCompare]=useState(false);
  if(!scan||!scan.slices?.length)return <Empty title="No active scan" description="Import a research MRI series to open the viewer." action={<Action onClick={()=>go('upload')}>Upload MRI</Action>}/>;
  const safeIndex=Math.max(0,Math.min(index,scan.slices.length-1));
  const row=scan.slices[safeIndex],peak=heat?Math.max(0,...heat.flat()):0;
+ const sourceClass=scan.source?.match(/^Official held-out image • (glioma|meningioma|pituitary|notumor)$/i)?.[1]?.toLowerCase();
+ const palette=sourceClass||'default';
  return <>
   <PageHead eyebrow="WORKSPACE / IMAGE VIEWER" title="MRI viewer" description={scan.source} actions={<Action secondary icon="report" onClick={()=>go('results')}>Analysis results</Action>}/>
   <div className="viewer-layout">
@@ -74,8 +107,8 @@ export function Viewer({scan,index,step,heat,explain,explaining,error,go}){
     <div className="viewer-mode"><button className={!compare?'mode-active':''} onClick={()=>setCompare(false)}>Single image</button><button className={compare?'mode-active':''} disabled={row.score==null} onClick={()=>{setCompare(true);if(!heat&&!explaining)explain()}}>Compare sensitivity</button></div>
     <div className={compare?'viewport comparison-viewport':'viewport'}>
      {compare?<><div className="comparison-pane"><small>Original image</small><div className="image-plane"><img src={row.image} alt={'Original MRI image '+row.index}/></div></div>
-      <div className="comparison-pane"><small>Model sensitivity</small><div className="image-plane"><img src={row.image} alt={'MRI image with sensitivity overlay '+row.index}/><Sensitivity heat={heat}/></div>{!heat&&<small>{explaining?'Calculating…':'Select sensitivity to calculate'}</small>}</div></>:
-      <div className="image-plane"><img src={row.image} alt={'MRI image '+row.index}/><Sensitivity heat={heat}/></div>}
+      <div className="comparison-pane"><small>Model sensitivity</small><div className="image-plane"><img src={row.image} alt={'MRI image with sensitivity overlay '+row.index}/><Sensitivity heat={heat} palette={palette}/></div>{!heat&&<small>{explaining?'Calculating…':'Select sensitivity to calculate'}</small>}</div></>:
+      <div className="image-plane"><img src={row.image} alt={'MRI image '+row.index}/><Sensitivity heat={heat} palette={palette}/></div>}
     </div>
     <div className="console-controls"><button disabled={!safeIndex} onClick={()=>step(safeIndex-1)}>Previous</button><input aria-label="Select image" type="range" min="0" max={scan.slices.length-1} value={safeIndex} onChange={e=>step(+e.target.value)}/><button disabled={safeIndex===scan.slices.length-1} onClick={()=>step(safeIndex+1)}>Next</button></div>
    </section>
@@ -84,7 +117,7 @@ export function Viewer({scan,index,step,heat,explain,explaining,error,go}){
     <div className="big-score">{row.score==null?'—':row.score.toFixed(3)}</div><p>Uncalibrated model score · threshold {scan.threshold?.toFixed(2)??'—'}</p>
     <Action secondary icon="eye" disabled={explaining||row.score==null} onClick={explain}>{explaining?'Calculating…':heat?'Hide sensitivity overlay':'Inspect model sensitivity'}</Action>
     {error&&<div className="alert" role="alert">{error}</div>}
-    {heat&&<div className="legend"><i/>{peak>=.005?'High score sensitivity tiles':'No tiles exceed display threshold'}</div>}
+    {heat&&<div className="legend"><i/>{peak>=.005?(sourceClass?'Example source palette · '+sourceClass+' · relative sensitivity':'Interpolated sensitivity · blue low, red high'):'No tiles exceed display threshold'}</div>}
     <p className="fine-print">Sensitivity maps show score changes when tiles are masked. They do not locate abnormal tissue or establish a diagnosis.</p>
     {row.quality_notes?.map(n=><p className="fine-print" key={n}>{n}</p>)}
    </Panel>
@@ -99,8 +132,9 @@ export function Results({scan,go,notes,setNotes,reviewed,setReviewed,saveReview,
  if(!scan)return <Empty title="No analysis results" description="Import an MRI series to generate a review." action={<Action onClick={()=>go('upload')}>Upload MRI</Action>}/>;
  const f=scan.facts;
  return <>
-  <PageHead eyebrow="WORKSPACE / RESULTS" title="Analysis results" description={scan.source} actions={<><Action secondary icon="scan" onClick={()=>go('viewer')}>Open viewer</Action><Action secondary icon="download" onClick={exportReport}>Export JSON</Action><Action icon="download" onClick={exportPdf}>Download PDF</Action></>}/>
+  <PageHead eyebrow="WORKSPACE / RESULTS" title="Analysis results" description={scan.source} actions={<><Action secondary icon="scan" onClick={()=>go('viewer')}>Open viewer</Action><Action secondary icon="download" onClick={exportReport}>Export JSON</Action><Action icon="download" disabled={!f.analyzed} onClick={exportPdf}>Download PDF</Action></>}/>
   <div className="metric-grid">{[['Images loaded',f.total,'layers'],['Analyzed',f.analyzed,'activity'],['Flagged',f.flagged,'scan'],['Unflagged',f.unflagged,'check']].map(([label,value,icon])=><Metric key={label} label={label} value={value} icon={icon} tone={label==='Flagged'?'gold':'blue'}/>)}</div>
+  {f.flagged>0&&<div className="review-callout"><div><b>Flagged images ready for inspection</b><p>Review the model sensitivity alongside the original image.</p></div><Action secondary icon="scan" onClick={()=>go('viewer',scan.slices.findIndex(r=>r.flag))}>Inspect first flag</Action></div>}
   <Panel title="Review summary" subtitle="Generated from the current model outputs."><p className="summary-copy">{scan.summary}</p></Panel>
   <Panel title="Image review queue" subtitle="Open any image to inspect it in the viewer.">
    <div className="table-scroll"><table><thead><tr><th>Image</th><th>Score</th><th>Review status</th><th>Action</th></tr></thead><tbody>{scan.slices.map((r,i)=><tr key={r.index}><td>Image {r.index}</td><td>{r.score?.toFixed(3)??'—'}</td><td><span className={'badge '+(r.flag?'amber':'')}>{r.flag==null?'Not analyzed':r.flag?'Flagged':'Unflagged'}</span></td><td><button onClick={()=>go('viewer',i)}>Inspect</button></td></tr>)}</tbody></table></div>

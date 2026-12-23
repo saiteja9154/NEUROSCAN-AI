@@ -4,9 +4,17 @@ def facts(flags):
     ids=[i+1 for i,v in enumerate(flags) if v is True]; n=sum(x is not None for x in flags)
     return {'total':len(flags),'analyzed':n,'flagged':len(ids),'unflagged':n-len(ids),'flagged_indices':ids}
 def draft(f):
-    if not f['analyzed']:return f"{f['total']} images loaded; none analyzed. Model not applied. No assessment can be inferred. {DISCLAIMER}"
-    ids=', '.join(map(str,f['flagged_indices'])) or 'none'
-    return f"Model reviewed {f['analyzed']} of {f['total']} images. {f['flagged']} are flagged for review and {f['unflagged']} are unflagged. Flagged image numbers: {ids}. The classifier flags resemblance to tumor-associated training images; no disease type or anatomical finding is established. {DISCLAIMER}"
+    if not f['analyzed']:return f"{f['total']} images loaded in viewer-only mode. No model assessment was performed. Select Load and analyze with viewer-only turned off to generate flags. {DISCLAIMER}"
+    ids=f['flagged_indices']
+    listed=', '.join(map(str,ids[:20])) or 'none'
+    if len(ids)>20:listed+=f" and {len(ids)-20} more (see Flagged images)"
+    priority=('Inspect flagged images first. Independently review every image, including flagged and unflagged images.' if ids else 'No images crossed the model threshold. Independently review every image, including unflagged images.')
+    unit='image' if f['total']==1 else 'images'
+    return (f"Analysis: {f['analyzed']} of {f['total']} {unit} scored. "
+            f"Review queue: {f['flagged']} flagged and {f['unflagged']} unflagged. "
+            f"Flagged image numbers: {listed}. Next step: {priority} "
+            f"The model flags similarity to tumor-associated training images. It cannot establish a diagnosis, tumor type or location. "
+            f"Scores are uncalibrated and may be unreliable for different image formats or acquisition settings.")
 def metrics(y,p):
     import numpy as np
     y=np.asarray(y);p=np.asarray(p)

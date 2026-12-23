@@ -36,13 +36,21 @@ def cleanup():
                 if time.monotonic()-SCANS[k]['time']>3600:del SCANS[k]
 threading.Thread(target=cleanup,daemon=True).start()
 def report():
-    return json.loads(REPORT.read_text(encoding='utf8')) if REPORT.exists() else None
+    if not REPORT.exists():return None
+    result=json.loads(REPORT.read_text(encoding='utf8'))
+    for sample in result.get('samples',[]):sample['summary']=draft(sample['facts'])
+    return result
 def create_scan(images,view_only=False,source='Uploaded research scan'):
     if not images or len(images)>256 or sum(a.size for a in images)>32*1024*1024:raise HTTPException(400,'Scan exceeds slice or total pixel limit.')
     m=None if view_only else model();rows=[]
+    if not view_only and m is None:
+        raise HTTPException(503,'Model unavailable. Restore models/classifier.json and restart the application, or explicitly choose viewer only.')
     for i,a in enumerate(images,1):
         s=m.score(a) if m else None
-        rows.append(dict(index=i,image=encode(a),score=s,flag=s>=m.threshold if m else None))
+        quality=[]
+        if float(a.std())<0.01:quality.append('Very low image contrast. The model score may be unreliable.')
+        if min(a.shape)<64:quality.append('Low image resolution. The model score may be unreliable.')
+        rows.append(dict(index=i,image=encode(a),score=s,flag=s>=m.threshold if m else None,quality_notes=quality))
     f=facts([r['flag'] for r in rows]);key=uuid.uuid4().hex
     with LOCK:
         while len(SCANS)>=4:del SCANS[min(SCANS,key=lambda k:SCANS[k]['time'])]
@@ -95,6 +103,14 @@ def evaluation():
     e=report();m=model()
     if not e or not m or e['model_id']!=m.id:return {'evaluation':None}
     return {'evaluation':e}
+@app.get('/api/summary-evidence')
+def summary_evidence():
+    p=ROOT/'docs/summary_judge_session.json';e=report()
+    if not p.exists() or not e:return {'evidence':None}
+    evidence=json.loads(p.read_text(encoding='utf8'))
+    current={s['id']:s['summary'] for s in e.get('samples',[])}
+    if evidence['model_id']!=e['model_id'] or any(current.get(s['id'])!=s['summary'] for s in evidence['samples']):return {'evidence':None}
+    return {'evidence':evidence}
 @app.post('/api/judge/{sample_id}')
 def judge(sample_id:str):
     e=evaluation()['evaluation'];s=next((s for s in (e or {}).get('samples',[]) if s['id']==sample_id),None)

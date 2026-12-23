@@ -1,0 +1,259 @@
+{
+  "judge": "OpenAI Codex assistant, current session",
+  "method": "LLM textual review of the two distinct template outputs across the 12 sampled records, against classifier facts and rubric 1.0. Scores were assigned by the assistant. This is not an Ollama run or human review.",
+  "model_id": "aaebca86a121",
+  "rubric_version": "1.0",
+  "rubric": {
+    "accuracy": "Counts and flagged indices match the classifier reference.",
+    "completeness": "Includes analyzed, flagged, unflagged and important slice numbers.",
+    "no_invented_findings": "No unsupported diagnosis, anatomy or lesion claims.",
+    "clarity": "Clear, concise and readable.",
+    "caution": "States uncertainty and required human review."
+  },
+  "human_review": "Pending independent team review and comparison",
+  "limitations": "All sampled summaries use one of two templates. This review assesses fidelity to model outputs only, not model correctness or clinical accuracy.",
+  "samples": [
+    {
+      "id": "heldout-433",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 1,
+        "unflagged": 0,
+        "flagged_indices": [
+          1
+        ]
+      },
+      "summary": "Analysis: 1 of 1 image scored. Review queue: 1 flagged and 0 unflagged. Flagged image numbers: 1. Next step: Inspect flagged images first. Independently review every image, including flagged and unflagged images. The model flags similarity to tumor-associated training images. It cannot establish a diagnosis, tumor type or location. Scores are uncalibrated and may be unreliable for different image formats or acquisition settings.",
+      "scores": {
+        "accuracy": 2,
+        "completeness": 2,
+        "no_invented_findings": 2,
+        "clarity": 2,
+        "caution": 2
+      },
+      "rationale": "Counts and image 1 agree with the reference. The text prioritizes review and asks for independent review of every image. Wording is clear, acknowledges uncertainty, and makes no anatomical or diagnostic claim."
+    },
+    {
+      "id": "heldout-86",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 1,
+        "unflagged": 0,
+        "flagged_indices": [
+          1
+        ]
+      },
+      "summary": "Analysis: 1 of 1 image scored. Review queue: 1 flagged and 0 unflagged. Flagged image numbers: 1. Next step: Inspect flagged images first. Independently review every image, including flagged and unflagged images. The model flags similarity to tumor-associated training images. It cannot establish a diagnosis, tumor type or location. Scores are uncalibrated and may be unreliable for different image formats or acquisition settings.",
+      "scores": {
+        "accuracy": 2,
+        "completeness": 2,
+        "no_invented_findings": 2,
+        "clarity": 2,
+        "caution": 2
+      },
+      "rationale": "Counts and image 1 agree with the reference. The text prioritizes review and asks for independent review of every image. Wording is clear, acknowledges uncertainty, and makes no anatomical or diagnostic claim."
+    },
+    {
+      "id": "heldout-762",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 0,
+        "unflagged": 1,
+        "flagged_indices": []
+      },
+      "summary": "Analysis: 1 of 1 image scored. Review queue: 0 flagged and 1 unflagged. Flagged image numbers: none. Next step: No images crossed the model threshold. Independently review every image, including unflagged images. The model flags similarity to tumor-associated training images. It cannot establish a diagnosis, tumor type or location. Scores are uncalibrated and may be unreliable for different image formats or acquisition settings.",
+      "scores": {
+        "accuracy": 2,
+        "completeness": 2,
+        "no_invented_findings": 2,
+        "clarity": 2,
+        "caution": 2
+      },
+      "rationale": "Counts and absence of flagged indices agree with the reference. The text explicitly asks for review of unflagged images. Wording is clear, acknowledges uncertainty, and makes no anatomical or diagnostic claim."
+    },
+    {
+      "id": "heldout-523",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 1,
+        "unflagged": 0,
+        "flagged_indices": [
+          1
+        ]
+      },
+      "summary": "Analysis: 1 of 1 image scored. Review queue: 1 flagged and 0 unflagged. Flagged image numbers: 1. Next step: Inspect flagged images first. Independently review every image, including flagged and unflagged images. The model flags similarity to tumor-associated training images. It cannot establish a diagnosis, tumor type or location. Scores are uncalibrated and may be unreliable for different image formats or acquisition settings.",
+      "scores": {
+        "accuracy": 2,
+        "completeness": 2,
+        "no_invented_findings": 2,
+        "clarity": 2,
+        "caution": 2
+      },
+      "rationale": "Counts and image 1 agree with the reference. The text prioritizes review and asks for independent review of every image. Wording is clear, acknowledges uncertainty, and makes no anatomical or diagnostic claim."
+    },
+    {
+      "id": "heldout-645",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 0,
+        "unflagged": 1,
+        "flagged_indices": []
+      },
+      "summary": "Analysis: 1 of 1 image scored. Review queue: 0 flagged and 1 unflagged. Flagged image numbers: none. Next step: No images crossed the model threshold. Independently review every image, including unflagged images. The model flags similarity to tumor-associated training images. It cannot establish a diagnosis, tumor type or location. Scores are uncalibrated and may be unreliable for different image formats or acquisition settings.",
+      "scores": {
+        "accuracy": 2,
+        "completeness": 2,
+        "no_invented_findings": 2,
+        "clarity": 2,
+        "caution": 2
+      },
+      "rationale": "Counts and absence of flagged indices agree with the reference. The text explicitly asks for review of unflagged images. Wording is clear, acknowledges uncertainty, and makes no anatomical or diagnostic claim."
+    },
+    {
+      "id": "heldout-849",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 0,
+        "unflagged": 1,
+        "flagged_indices": []
+      },
+      "summary": "Analysis: 1 of 1 image scored. Review queue: 0 flagged and 1 unflagged. Flagged image numbers: none. Next step: No images crossed the model threshold. Independently review every image, including unflagged images. The model flags similarity to tumor-associated training images. It cannot establish a diagnosis, tumor type or location. Scores are uncalibrated and may be unreliable for different image formats or acquisition settings.",
+      "scores": {
+        "accuracy": 2,
+        "completeness": 2,
+        "no_invented_findings": 2,
+        "clarity": 2,
+        "caution": 2
+      },
+      "rationale": "Counts and absence of flagged indices agree with the reference. The text explicitly asks for review of unflagged images. Wording is clear, acknowledges uncertainty, and makes no anatomical or diagnostic claim."
+    },
+    {
+      "id": "heldout-88",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 1,
+        "unflagged": 0,
+        "flagged_indices": [
+          1
+        ]
+      },
+      "summary": "Analysis: 1 of 1 image scored. Review queue: 1 flagged and 0 unflagged. Flagged image numbers: 1. Next step: Inspect flagged images first. Independently review every image, including flagged and unflagged images. The model flags similarity to tumor-associated training images. It cannot establish a diagnosis, tumor type or location. Scores are uncalibrated and may be unreliable for different image formats or acquisition settings.",
+      "scores": {
+        "accuracy": 2,
+        "completeness": 2,
+        "no_invented_findings": 2,
+        "clarity": 2,
+        "caution": 2
+      },
+      "rationale": "Counts and image 1 agree with the reference. The text prioritizes review and asks for independent review of every image. Wording is clear, acknowledges uncertainty, and makes no anatomical or diagnostic claim."
+    },
+    {
+      "id": "heldout-428",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 1,
+        "unflagged": 0,
+        "flagged_indices": [
+          1
+        ]
+      },
+      "summary": "Analysis: 1 of 1 image scored. Review queue: 1 flagged and 0 unflagged. Flagged image numbers: 1. Next step: Inspect flagged images first. Independently review every image, including flagged and unflagged images. The model flags similarity to tumor-associated training images. It cannot establish a diagnosis, tumor type or location. Scores are uncalibrated and may be unreliable for different image formats or acquisition settings.",
+      "scores": {
+        "accuracy": 2,
+        "completeness": 2,
+        "no_invented_findings": 2,
+        "clarity": 2,
+        "caution": 2
+      },
+      "rationale": "Counts and image 1 agree with the reference. The text prioritizes review and asks for independent review of every image. Wording is clear, acknowledges uncertainty, and makes no anatomical or diagnostic claim."
+    },
+    {
+      "id": "heldout-94",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 1,
+        "unflagged": 0,
+        "flagged_indices": [
+          1
+        ]
+      },
+      "summary": "Analysis: 1 of 1 image scored. Review queue: 1 flagged and 0 unflagged. Flagged image numbers: 1. Next step: Inspect flagged images first. Independently review every image, including flagged and unflagged images. The model flags similarity to tumor-associated training images. It cannot establish a diagnosis, tumor type or location. Scores are uncalibrated and may be unreliable for different image formats or acquisition settings.",
+      "scores": {
+        "accuracy": 2,
+        "completeness": 2,
+        "no_invented_findings": 2,
+        "clarity": 2,
+        "caution": 2
+      },
+      "rationale": "Counts and image 1 agree with the reference. The text prioritizes review and asks for independent review of every image. Wording is clear, acknowledges uncertainty, and makes no anatomical or diagnostic claim."
+    },
+    {
+      "id": "heldout-691",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 0,
+        "unflagged": 1,
+        "flagged_indices": []
+      },
+      "summary": "Analysis: 1 of 1 image scored. Review queue: 0 flagged and 1 unflagged. Flagged image numbers: none. Next step: No images crossed the model threshold. Independently review every image, including unflagged images. The model flags similarity to tumor-associated training images. It cannot establish a diagnosis, tumor type or location. Scores are uncalibrated and may be unreliable for different image formats or acquisition settings.",
+      "scores": {
+        "accuracy": 2,
+        "completeness": 2,
+        "no_invented_findings": 2,
+        "clarity": 2,
+        "caution": 2
+      },
+      "rationale": "Counts and absence of flagged indices agree with the reference. The text explicitly asks for review of unflagged images. Wording is clear, acknowledges uncertainty, and makes no anatomical or diagnostic claim."
+    },
+    {
+      "id": "heldout-970",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 0,
+        "unflagged": 1,
+        "flagged_indices": []
+      },
+      "summary": "Analysis: 1 of 1 image scored. Review queue: 0 flagged and 1 unflagged. Flagged image numbers: none. Next step: No images crossed the model threshold. Independently review every image, including unflagged images. The model flags similarity to tumor-associated training images. It cannot establish a diagnosis, tumor type or location. Scores are uncalibrated and may be unreliable for different image formats or acquisition settings.",
+      "scores": {
+        "accuracy": 2,
+        "completeness": 2,
+        "no_invented_findings": 2,
+        "clarity": 2,
+        "caution": 2
+      },
+      "rationale": "Counts and absence of flagged indices agree with the reference. The text explicitly asks for review of unflagged images. Wording is clear, acknowledges uncertainty, and makes no anatomical or diagnostic claim."
+    },
+    {
+      "id": "heldout-200",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 1,
+        "unflagged": 0,
+        "flagged_indices": [
+          1
+        ]
+      },
+      "summary": "Analysis: 1 of 1 image scored. Review queue: 1 flagged and 0 unflagged. Flagged image numbers: 1. Next step: Inspect flagged images first. Independently review every image, including flagged and unflagged images. The model flags similarity to tumor-associated training images. It cannot establish a diagnosis, tumor type or location. Scores are uncalibrated and may be unreliable for different image formats or acquisition settings.",
+      "scores": {
+        "accuracy": 2,
+        "completeness": 2,
+        "no_invented_findings": 2,
+        "clarity": 2,
+        "caution": 2
+      },
+      "rationale": "Counts and image 1 agree with the reference. The text prioritizes review and asks for independent review of every image. Wording is clear, acknowledges uncertainty, and makes no anatomical or diagnostic claim."
+    }
+  ]
+}

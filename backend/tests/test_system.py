@@ -1,5 +1,4 @@
-import unittest,sys,json,hashlib,csv
-from pathlib import Path
+import unittest,csv
 import numpy as np
 from fastapi.testclient import TestClient
 from main import app,ROOT,model
@@ -29,7 +28,7 @@ class Checks(unittest.TestCase):
         self.assertEqual(metrics([x['label'] for x in d],[x['flag'] for x in d]),e['metrics'])
         self.assertEqual(e['model_id'],model().id)
         groups={}
-        with (ROOT/'models/split_manifest.csv').open() as f:
+        with (ROOT/'models/split_manifest.csv').open(encoding='utf8',newline='') as f:
             for r in csv.DictReader(f):
                 key=r['duplicate_group'];self.assertTrue(key not in groups or groups[key]==r['split']);groups[key]=r['split']
     def test_summary(self):

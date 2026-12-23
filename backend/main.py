@@ -7,10 +7,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
 from neuroscan.imaging import decode,encode
 from neuroscan.classifier import Classifier
-from neuroscan.review import facts,draft,DISCLAIMER,RUBRIC
+from neuroscan.review import facts,draft,DISCLAIMER,RUBRIC,check_summary
 ROOT=Path(__file__).resolve().parents[1]
 MODEL=ROOT/'models/classifier.json'; REPORT=ROOT/'models/evaluation.json'
 app=FastAPI(title='NeuroScan AI',version='2.0.0')
@@ -23,8 +22,14 @@ async def safety(request,call_next):
     origin=request.headers.get('origin')
     if request.method not in ('GET','HEAD','OPTIONS') and origin and origin not in ('http://localhost:5173','http://127.0.0.1:5173','http://localhost:8000','http://127.0.0.1:8000'):
         return JSONResponse({'detail':'Local origin required.'},403)
-    if request.url.path=='/api/scans' and int(request.headers.get('content-length','0') or 0)>MAX_BYTES+2*1024*1024:
-        return JSONResponse({'detail':'Upload too large.'},413)
+    if request.url.path=='/api/scans':
+        raw_len=request.headers.get('content-length','0') or '0'
+        try:
+            content_length=int(raw_len)
+        except ValueError:
+            return JSONResponse({'detail':'Invalid Content-Length header.'},400)
+        if content_length>MAX_BYTES+2*1024*1024:
+            return JSONResponse({'detail':'Upload too large.'},413)
     response=await call_next(request);response.headers['Cache-Control']='no-store';response.headers['X-Content-Type-Options']='nosniff';return response
 def model():
     return Classifier(MODEL) if MODEL.exists() else None
@@ -80,7 +85,7 @@ def upload(files:list[UploadFile]=File(...),approved:bool=Form(False),view_only:
 @app.get('/api/examples')
 def examples():
     p=ROOT/'data/examples/index.json'
-    return json.loads(p.read_text()) if p.exists() else []
+    return json.loads(p.read_text(encoding='utf8')) if p.exists() else []
 @app.post('/api/examples/{example_id}')
 def example(example_id:str):
     for item in examples():
@@ -105,12 +110,22 @@ def evaluation():
     return {'evaluation':e}
 @app.get('/api/summary-evidence')
 def summary_evidence():
-    p=ROOT/'docs/summary_judge_session.json';e=report()
-    if not p.exists() or not e:return {'evidence':None}
-    evidence=json.loads(p.read_text(encoding='utf8'))
-    current={s['id']:s['summary'] for s in e.get('samples',[])}
-    if evidence['model_id']!=e['model_id'] or any(current.get(s['id'])!=s['summary'] for s in evidence['samples']):return {'evidence':None}
-    return {'evidence':evidence}
+    p=ROOT/'docs/summary_judge_session.json';e=report();m=model()
+    if not p.exists() or not e or not m or e.get('model_id')!=m.id:return {'evidence':None}
+    try:
+        evidence=json.loads(p.read_text(encoding='utf8'))
+        current={s['id']:s['summary'] for s in e.get('samples',[])}
+        if evidence.get('model_id')!=e.get('model_id') or any(current.get(s.get('id'))!=s.get('summary') for s in evidence.get('samples',[])):return {'evidence':None}
+        return {'evidence':evidence}
+    except (ValueError,TypeError,AttributeError):
+        return {'evidence':None}
+@app.post('/api/check-summary/{sample_id}')
+def local_check(sample_id:str):
+    e=evaluation()['evaluation']
+    s=next((s for s in (e or {}).get('samples',[]) if s['id']==sample_id),None)
+    if not s:raise HTTPException(404,'Evaluation sample unavailable.')
+    return check_summary(s['facts'],s['summary'])
+
 @app.post('/api/judge/{sample_id}')
 def judge(sample_id:str):
     e=evaluation()['evaluation'];s=next((s for s in (e or {}).get('samples',[]) if s['id']==sample_id),None)

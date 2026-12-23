@@ -1,0 +1,7239 @@
+{
+  "metrics": {
+    "tp": 598,
+    "tn": 372,
+    "fp": 15,
+    "fn": 9,
+    "precision": 0.9755301794453507,
+    "recall": 0.985172981878089,
+    "f1": 0.980327868852459,
+    "accuracy": 0.9758551307847082,
+    "n": 994
+  },
+  "model_id": "aaebca86a121",
+  "metadata": {
+    "name": "NeuroScan spatial-gradient classifier",
+    "source": "https://github.com/Sanvitha174/Mars-Shot-X-Dataset-.git",
+    "commit": "35877710cd66c2dfb1cf577fdd0c3b4a61b1d083",
+    "classes": {
+      "glioma": 1,
+      "meningioma": 1,
+      "pituitary": 1,
+      "notumor": 0
+    },
+    "counts": {
+      "train": {
+        "glioma": 927,
+        "meningioma": 957,
+        "pituitary": 1041,
+        "notumor": 1006
+      },
+      "validation": {
+        "glioma": 186,
+        "meningioma": 191,
+        "pituitary": 208,
+        "notumor": 202
+      },
+      "test": {
+        "glioma": 208,
+        "meningioma": 191,
+        "pituitary": 208,
+        "notumor": 387
+      }
+    },
+    "group_counts": {
+      "train": 3139,
+      "validation": 627,
+      "test": 225
+    },
+    "limitation": "Image-level holdout with exact-pixel and dHash distance <=1 duplicate groups; no patient identifiers; patient/scan independence cannot be established.",
+    "score_type": "uncalibrated classifier score"
+  },
+  "threshold": 0.75,
+  "validation": {
+    "tp": 568,
+    "tn": 190,
+    "fp": 12,
+    "fn": 17,
+    "precision": 0.9793103448275862,
+    "recall": 0.9709401709401709,
+    "f1": 0.975107296137339,
+    "accuracy": 0.963151207115629,
+    "n": 787
+  },
+  "details": [
+    {
+      "path": "Training/glioma/Tr-gl_0042.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9156371090706592,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0051.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9984558346587958,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0052.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9996589168686421,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0053.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9966795495646451,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0059.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999989302894986,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0061.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9940038772437846,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0062.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9993837090120249,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0064.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9940052214038462,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0066.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9818475664484306,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0070.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999981757555182,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0073.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9989103528408922,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0074.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9997055194834276,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0075.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9982962930778461,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0076.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9978024611322717,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0078.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999996175656588,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0086.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9988809097453192,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0088.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9920073379065945,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0089.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9991037632781902,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0090.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.997666242301424,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0091.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9998474522055537,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0104.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.99865781534226,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0105.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.968303842633882,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0121.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.999049796063073,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0122.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9977844411559277,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0123.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9983732126296216,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0124.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9804319995260222,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0125.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9968388955196967,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0126.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9942495815721715,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0132.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9871280653907551,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0134.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9672758790939908,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0135.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9971703891103807,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0136.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9820200455181936,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0137.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9990675954183155,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0138.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9983652986459519,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0139.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9998217960429182,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0143.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999930695466178,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0154.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9995011258571137,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0156.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999900565507522,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0159.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9834991370139462,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0160.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9988480107174006,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0161.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9990768657846663,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0170.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9952857050215719,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0171.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9987048202858562,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0172.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9960625067640655,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0173.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.993300028612372,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0178.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9994890792242531,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0179.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9995648038451643,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0180.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9985260483101003,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0181.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9975565602990424,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0182.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9982012927810407,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0183.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9978726684796708,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0184.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9903701063431218,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0185.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9998913337678681,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0187.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999996092684226,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0194.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.999898378289674,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0197.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.999990321993698,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0199.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9986336248104425,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0201.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.996813867662996,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0202.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9307299026881655,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0206.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9961117361969057,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0207.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9927492962261086,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0208.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9989121774858288,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0209.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9992128242279004,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0210.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9997653392100591,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0212.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999982437008119,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0213.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9905885192114907,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0214.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9986897827308031,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0215.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9993471036558306,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0216.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9973469784767314,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0217.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.964464053082572,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0218.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9955018736094442,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0219.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9972467491979309,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0224.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9896458216578848,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0225.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9920318795479595,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0232.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9994450983179384,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0233.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9998027134781675,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0237.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.999825933712735,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0238.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9994153420024765,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0239.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9969515999319477,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0240.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9997233387779599,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0241.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999991581101035,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0243.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9989238853227507,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0250.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.999937717542568,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0251.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9998801323089042,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0252.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999753091191147,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0253.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999840193370526,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0254.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999980927953541,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0255.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999986713754454,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0256.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9968092828656632,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0257.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9962124318966968,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0258.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9966215228455962,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0260.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9989287124236633,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0265.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999989381410819,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0269.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9985964820380517,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0271.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9997295248503393,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0273.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9995302868071138,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0282.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9998673858158043,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0283.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9975980659149819,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0284.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9994261047821452,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0285.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9962246601446344,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0287.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9595085816014378,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0293.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9983397222489859,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0294.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9970190713469039,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0295.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9981702495252655,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0297.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9986627884874726,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0298.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9995046456326399,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0299.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999187366182963,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0303.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999308308180027,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0304.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9982009005509158,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0309.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999439214558857,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0311.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999721999354878,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0312.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9943937489502904,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0313.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9936135253590115,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0314.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9980994921461113,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0315.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9963567142039661,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0316.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.994931809499454,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0317.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9984037766198038,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0322.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9994809228454342,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0331.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.8799102732128607,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0332.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9880703551721461,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0334.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9997441768265382,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0336.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999962119703962,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0341.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9994056519054803,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0345.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999623381920933,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0346.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9919932034166589,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0347.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9964183266597262,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0358.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9993887701145616,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0359.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9998816592897407,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0360.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9968090667890461,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0361.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9925596765337914,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0363.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999998774958604,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0376.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9992410711650014,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0380.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9993145580491566,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0381.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9995008581654933,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0382.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9984921959717133,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0383.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9956990795241601,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0387.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9988835842611535,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0388.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9993109889239737,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0389.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9983258294685248,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0390.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9988119526817468,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0391.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9981242695385967,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0397.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.999949869130476,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0400.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999345590692057,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0401.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9998420946956845,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0402.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9996453559631479,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0407.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9856456775039751,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0408.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9897396761649567,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0409.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9957724819682171,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0410.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.995739890994868,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0415.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9998824635686927,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0416.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9998317977146342,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0509.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999944105387205,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0511.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9507602503443163,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0514.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9991452964324525,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0519.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9556567417123907,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0521.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9563333209941495,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0530.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9568215766322231,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0531.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9978005318712478,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0532.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9920682617880361,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0533.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.980453752291885,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0535.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9981714781329732,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0541.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9837214128504245,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0542.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9983922786672775,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0543.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.997994775593639,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0544.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9953314087565038,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0547.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9995626767924202,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0548.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.998799386368542,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0549.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9989246552859647,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0550.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9942182782867054,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0551.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.993622780653186,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0552.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.8330258995855001,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0553.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9983326845861523,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0554.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.999985727379795,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0555.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999974612501552,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0569.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9981428728840728,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0713.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999994111387377,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0714.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999970274564525,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0786.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999147632733419,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0790.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9998387476651424,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0791.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.999502656536917,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_0801.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9973984621220362,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1141.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999370599103933,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1142.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999087102346333,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1143.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9986437181670955,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1150.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9993019062132003,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1153.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999975824100854,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1157.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.8860389362614245,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1278.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9996475904820072,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1279.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9997327718442232,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1280.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9960024917380046,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1282.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9978723417127219,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1284.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9997669428945412,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1285.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9998287214603986,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1287.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9998152429168523,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1288.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9991702971184129,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1289.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9995733111293141,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1293.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9648936716626609,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1294.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9867932847216232,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1295.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9872207042005702,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1299.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999892034003004,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1301.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999958474272579,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1302.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999970282052886,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1306.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999816522595574,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1307.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999765423671249,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1310.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9998403524177736,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1311.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.999909064600824,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1312.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999984158037959,
+      "flag": true
+    },
+    {
+      "path": "Training/glioma/Tr-gl_1313.jpg",
+      "source_class": "glioma",
+      "label": 1,
+      "score": 0.9999947989295308,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-meTr_0006.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9962055709271886,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-meTr_0007.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9824416462243889,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0013.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9971080962764114,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0014.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999985212926238,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0018.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9955308674959576,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0019.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999228121045418,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0030.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999988012249239,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0033.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9989273840751032,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0038.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.999188550301741,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0040.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9757509425872943,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0044.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9997673891650549,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0045.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999979516678071,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0049.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9933012125106898,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0050.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999575856166827,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0052.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999941310933289,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0053.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999971984835553,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0054.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9954609003863829,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0058.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9912219547536516,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0059.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9987261204272284,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0062.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.999005464239113,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0063.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9985315443758711,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0065.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999879533986227,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0067.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999992372258003,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0069.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999999618608092,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0070.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.999999171180484,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0074.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9927755668595877,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0078.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9990744400295887,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0080.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9998173389488151,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0081.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999658464248303,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0082.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999992386753375,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0085.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999993474233269,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0086.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999998175287372,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0088.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999943833205768,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0109.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999549241574978,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0120.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9909800867976476,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0131.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9986519066657917,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0142.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9998880042938721,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0158.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.995707759463813,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0160.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999676553914334,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0174.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9986354655010524,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0180.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.29886663313733713,
+      "flag": false
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0213.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.973149756069335,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0230.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9980138820625778,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0248.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9994238336039312,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0260.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.726325215383529,
+      "flag": false
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0284.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9997495496945916,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0285.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9998738761263092,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0286.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999578186787215,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0287.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999819508296263,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0288.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999979271078722,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0289.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9901647823268075,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0294.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.993465448454613,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0295.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9935283252747844,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0296.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9992317812733196,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0300.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9997704604840831,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0302.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999485023253009,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0314.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9992261927999434,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0318.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9986924286258467,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0319.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9994155896407345,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0320.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999238708129424,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0322.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9272102804331165,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0323.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.8738868826461184,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0324.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.6146093653499406,
+      "flag": false
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0325.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9640328319168099,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0326.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.8942118476550784,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0329.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9993931767484041,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0330.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9995059352047849,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0340.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9964752294359398,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0341.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9912953438995178,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0342.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9977023809454687,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0343.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9993605548814803,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0344.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9994103800178451,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0347.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9982416160665385,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0348.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.988935121787114,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0349.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9932060002301477,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0350.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9994803298252573,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0351.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.999991307770004,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0352.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.999997552347345,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0353.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999993545224893,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0358.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.49900518327701077,
+      "flag": false
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0403.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999619151448894,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0415.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9973848423019243,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0422.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9986254984837284,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0478.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9980556135036858,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0480.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9993369271493584,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0481.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9990829151635889,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0482.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9985647808633004,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0506.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999974769312708,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0524.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9998835273086686,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0528.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999961650306498,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0529.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999853638979086,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0530.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9998503994224792,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0566.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9844686303924105,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0577.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.34412177329727317,
+      "flag": false
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0585.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.44741267064796697,
+      "flag": false
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0589.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.006560361615929076,
+      "flag": false
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0645.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9998838605999081,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0667.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9061767637927236,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0675.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999961773231375,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0691.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9994581737744822,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0693.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9998870270767719,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0726.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9998905425395122,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0750.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9933031516598796,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0776.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999961734269394,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0791.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9997408929788212,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0793.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9993681949405044,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0795.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9977529007291398,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0796.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9935983156222861,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0797.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9984199995424076,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0802.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9944176518801311,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0803.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999965151913169,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0804.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999849329300573,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0807.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9998140488945608,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0808.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9914053401574903,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0814.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999069582665964,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0820.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9993929011861501,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0823.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9977494757797313,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0830.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9934141462807695,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0833.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999998947442754,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0851.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9939173085767394,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0860.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9990480100154088,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0867.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9966281046524345,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0870.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9988052787191966,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0877.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999617616764601,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0880.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999543023811918,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0887.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.999946733457557,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0897.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9985364570668538,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0899.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999960696608801,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0909.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9995010173538846,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0913.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9997037813622863,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0934.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999683635297681,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_0942.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9988362163498663,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1012.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9971061212512639,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1013.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9968420005347395,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1014.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9980780089802506,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1035.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9997731436168116,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1044.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999355931728012,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1070.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9953837318561481,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1072.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9993634938939057,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1079.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.8634480210665122,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1085.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9997378782691483,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1087.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9885963056746395,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1095.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9837375712206755,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1115.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999861732064683,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1120.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.972006820777623,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1126.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9998337263191481,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1144.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9998751327125553,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1195.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9991787228039629,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1207.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999133676150846,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1213.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9990188520359535,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1221.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.947493019959665,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1222.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9575074436713176,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1229.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9809594317085673,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1238.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9989488308018514,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1246.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999412932033187,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1247.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.988031724557914,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1248.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9766012180783815,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1249.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9971903040518258,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1250.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9995236331316028,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1251.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999839208646604,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1252.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999993529090583,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1260.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9977771269539795,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1263.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9987577800165599,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1264.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9856527585991398,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1275.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.999999969992583,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1278.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999998328741964,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1280.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.999999645830981,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1283.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9983349483090577,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1289.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9982773399808963,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1291.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9960109680830314,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1293.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9911206594920109,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1296.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9985743628822683,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1297.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9988327125325096,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1298.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999464340205945,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1299.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.999852093166173,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1303.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9911048215610315,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1305.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9993508812227739,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1306.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9975824040489775,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1307.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9964377778010427,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1308.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9998377909523468,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1312.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.999414775426973,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1317.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.99325160069354,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1320.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9995286128112439,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1321.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9993437841880818,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1322.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9994546063551527,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1323.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9958760576462169,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1325.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999319727367936,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1327.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999873130369026,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1331.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9999925115626478,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1332.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9990608549341605,
+      "flag": true
+    },
+    {
+      "path": "Training/meningioma/Tr-me_1335.jpg",
+      "source_class": "meningioma",
+      "label": 1,
+      "score": 0.9997560599731556,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-piTr_0000.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9995899026606468,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-piTr_0002.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9723041188356256,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-piTr_0006.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999262043157086,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-piTr_0008.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999926170311844,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0012.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9986871479959467,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0016.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9982052942237302,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0020.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999980144425682,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0030.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999147561412907,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0037.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999431839204058,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0040.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999959847359703,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0049.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9994822705126184,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0051.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999931597947745,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0065.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9911597489038168,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0069.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9998175186251353,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0070.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9986439748381857,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0079.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9906054008677087,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0082.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.999996892257434,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0089.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9997276668018437,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0091.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.999998934399936,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0097.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9986198724142108,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0098.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9962346943968078,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0105.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999354844955971,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0116.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999991075354584,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0128.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999616001644596,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0137.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999675904141974,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0151.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.960030310175969,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0153.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9989318707342147,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0156.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9996067217303475,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0163.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9996468818313798,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0168.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9998671405240891,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0181.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999991650310283,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0202.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999026885454744,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0208.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9998515567217799,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0216.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9940268608574917,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0220.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9912405725086575,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0225.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999983052041197,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0230.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999964102285969,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0238.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9997501310334255,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0251.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9995202979304528,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0261.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999548401114247,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0281.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999624758914775,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0296.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9998722110782475,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0299.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9983760566598192,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0301.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9979311867080353,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0305.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9958158480692358,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0307.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999828661777601,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0323.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9926891047645001,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0324.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999299156637393,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0325.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999528007121172,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0328.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9992329542005456,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0359.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999337119434932,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0361.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9998707348596443,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0386.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9989037278864065,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0390.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999936269986155,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0392.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9961948618531701,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0399.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9997103925181678,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0404.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9996012200550745,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0406.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9989609935782874,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0419.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999761995862996,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0421.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999410014383954,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0424.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9997767168910757,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0428.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9995689965551976,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0436.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9832440320465892,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0446.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9951002508295541,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0456.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9992754240759695,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0458.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9996320344936245,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0461.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9990716376864233,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0475.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999891826582668,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0480.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999961408959044,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0486.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9996744856195735,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0495.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.999768976481024,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0501.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9970665569067249,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0510.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9997842869505906,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0514.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9986454146615743,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0515.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.993783272393126,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0524.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9941066179135647,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0548.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9993102855079327,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0557.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9917694874835249,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0558.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9997364805247192,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0566.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999142448134619,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0567.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9992348223557556,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0571.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999332058888081,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0572.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999859878902256,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0573.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9998520397311823,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0576.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9989883509540347,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0578.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9995434307892479,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0581.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9992829582821925,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0584.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999974424244726,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0623.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9769756753236071,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0629.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9997011505654079,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0664.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9995122481838914,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0671.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.999848972913079,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0682.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999907868827729,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0686.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999846516660061,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0710.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9995976081264949,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0715.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999792631754484,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0726.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9984940546801331,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0729.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9981964257176605,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0731.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.999966718144671,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0732.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9996142424499312,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0737.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9964913450337854,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0744.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9399631379355695,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0752.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9998101716741348,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0756.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9997566431665871,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0772.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9993211890746269,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0774.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9986744483736276,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0785.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9997564446715053,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0786.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9996234223577398,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0790.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9994538496096618,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0816.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9998079833295004,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0824.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999990741593702,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0834.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9998872473852293,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0835.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9970724226875041,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0847.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9857716469235444,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0848.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9399520256446539,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0849.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999562478279541,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0864.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9997068835612242,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0868.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9998933910643804,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0873.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9627776266096303,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0882.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.6849226229813943,
+      "flag": false
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0890.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9994235441189737,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0899.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9896190379515895,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0901.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.999816694856502,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0903.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9988832673881816,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0913.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9997019782391183,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0920.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9995190086244062,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0929.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999011398904423,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0932.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999843129392004,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0935.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.999969181922009,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0937.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9997932296289365,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0944.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999637567782615,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0945.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9932419326280948,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0956.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.999966292278594,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0957.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999222102906521,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0959.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9997897683925119,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0975.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9892479243890229,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0986.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9978087328993994,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0987.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9998927200867995,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_0994.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999722100034532,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1006.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9922313224172798,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1008.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999716481999327,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1009.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.999821485590529,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1014.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999756663907036,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1015.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9997476340724811,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1021.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999228151357501,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1028.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9997236694224976,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1030.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9982409865352093,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1034.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.995790852833828,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1043.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.13653907232567294,
+      "flag": false
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1046.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9979506728825088,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1049.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.8233368204959411,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1052.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9992609814673377,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1064.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9980835157628462,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1068.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9912793620641442,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1083.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9990696882418688,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1090.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999003044573849,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1099.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9996541856652853,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1100.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9990241174106783,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1107.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9944054205380322,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1126.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9994769959010373,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1134.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999023091717221,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1146.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999991942074387,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1152.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999917085447143,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1154.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999998346746253,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1160.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9896456573276751,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1180.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9985929448776434,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1189.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9989884850937683,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1192.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9998733586498857,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1193.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999373275868791,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1199.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999274070396941,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1218.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9993209863079231,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1221.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999711904274784,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1223.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9998617726196976,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1226.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999791688811964,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1231.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9989584546729474,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1234.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9668087816324233,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1237.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9933182612187897,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1244.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9994301664375531,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1248.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9833880174974285,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1249.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9997067138397367,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1256.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9986588804338085,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1259.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9992009853824885,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1264.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999362335774583,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1269.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9982106409098371,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1271.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.999907654304913,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1273.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999389514025168,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1274.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999959466402069,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1303.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.999994646573604,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1304.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999930488273239,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1311.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999942133840206,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1312.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.999922052405327,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1317.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9995678925827564,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1337.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9995468564679216,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1354.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999902486268675,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1366.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9723616097122793,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1368.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999409112172649,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1378.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999997709649426,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1391.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999624247435044,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1395.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9994912098810168,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1403.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999862958626657,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1407.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999975499059959,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1411.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999999413415556,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1426.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.99999999428158,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1428.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.999997067105621,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1435.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999934959014395,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1437.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999889881351725,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1441.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999878248919326,
+      "flag": true
+    },
+    {
+      "path": "Training/pituitary/Tr-pi_1445.jpg",
+      "source_class": "pituitary",
+      "label": 1,
+      "score": 0.9999860490933292,
+      "flag": true
+    },
+    {
+      "path": "Training/notumor/Tr-noTr_0005.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 2.0298586334758155e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-noTr_0007.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.060523036639631614,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0011.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0005006926550357471,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0012.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0005006926550357471,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0015.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0011111062653667665,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0017.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 6.199928778173903e-06,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0023.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.8936540547131543,
+      "flag": true
+    },
+    {
+      "path": "Training/notumor/Tr-no_0024.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0005006926550357471,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0025.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0028208001445882433,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0026.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0020021669517533134,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0029.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 2.0298586334758155e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0035.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 7.71694516538411e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0037.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0006071471956687589,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0039.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00016091952240085435,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0042.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.012801609227684968,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0051.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00031015416030168977,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0053.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.8417034676671831,
+      "flag": true
+    },
+    {
+      "path": "Training/notumor/Tr-no_0068.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.013265673627028546,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0106.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.24139576727611334,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0110.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.040218663852969606,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0111.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.10045840078343611,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0145.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 6.141373857937002e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0148.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00010676285541198036,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0154.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.011863484537928768,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0158.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.7318113414479535,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0159.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.10045840078343611,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0167.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.004013437145267485,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0175.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0011675262407571947,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0176.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0003603210932911498,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0178.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 5.7449816796974415e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0182.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 6.141373857937002e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0183.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.006178467199765007,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0192.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00033890048417642524,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0196.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.4865643796547458,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0197.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0002810600853287881,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0218.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.002765333369899873,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0222.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00010676285541198036,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0226.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0004828364155802122,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0228.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 3.6488914568768263e-06,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0231.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0005006926550357471,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0234.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0001399949799478569,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0236.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0046420275714577726,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0237.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.011863484537928768,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0239.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0001399949799478569,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0252.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.2011739105513013,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0253.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0026499279837809454,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0259.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.9920414481310553,
+      "flag": true
+    },
+    {
+      "path": "Training/notumor/Tr-no_0260.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.38987173230307615,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0264.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 1.5730005178469492e-08,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0270.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 1.5730005178469492e-08,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0276.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0002810600853287881,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0277.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.024107129441964158,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0280.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.17042268485935447,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0282.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00010676285541198036,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0286.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00040528549748825395,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0288.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00018395534320750324,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0298.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0005006926550357471,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0330.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.7049168181436196,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0331.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00031015416030168977,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0335.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.010387934886345632,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0342.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.4594712174073839,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0344.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00010676285541198036,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0347.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00031015416030168977,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0373.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00031015416030168977,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0384.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.814816569825361,
+      "flag": true
+    },
+    {
+      "path": "Training/notumor/Tr-no_0394.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.010387934886345632,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0398.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 3.103183612087601e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0404.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0013424338786010995,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0420.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.044807065297121806,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0421.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.000484426414108605,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0423.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0004065231621828962,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0427.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00010273464598175207,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0434.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0035494471852281447,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0449.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.5012781534195155,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0451.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0008873541611078048,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0452.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00360964570086367,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0459.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.024223311080213583,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0461.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0004074990788313181,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0467.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0017840930595357442,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0468.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00031777262606692933,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0469.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00037643865214710915,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0474.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0001523740395222264,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0476.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.004171153269373883,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0477.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00032698979516941097,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0480.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0012709999876431412,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0482.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.12439953577180773,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0485.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.12705734313388645,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0487.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0004557297030444993,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0493.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0439551902253971,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0502.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0011376946398213713,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0503.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 4.6211265979036635e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0505.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00042428428636745696,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0511.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.001883903421580806,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0519.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.2772010678782189,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0520.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.2776797586441955,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0523.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 7.705896335272131e-06,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0529.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.004357972246419549,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0533.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 6.445100857741297e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0534.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0011606840117427478,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0535.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0008898528407637932,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0538.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 3.8076368936571697e-06,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0539.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.16995444438942628,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0547.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.6149502978548413,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0557.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00017662207425750987,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0558.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 5.0814226611814124e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0559.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.006356674379820079,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0560.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 9.91727942833167e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0568.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0002888302780488217,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0569.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.000652287413344486,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0570.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.8238913742637766,
+      "flag": true
+    },
+    {
+      "path": "Training/notumor/Tr-no_0572.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 7.483498844347228e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0581.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0003110302700182472,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0583.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.14391703925485178,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0588.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0011430023782701786,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0593.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 3.3230896911263845e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0595.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0002497096903475973,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0597.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0008627346442188579,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0602.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00047235995906286384,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0606.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.003220793239383349,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0614.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 1.0857235820604597e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0616.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00010731927937953099,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0620.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0008327533524174945,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0621.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.8601371451429807,
+      "flag": true
+    },
+    {
+      "path": "Training/notumor/Tr-no_0622.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 2.5055059460723464e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0626.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.000560316560035329,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0629.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.003584123559157948,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0632.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.002910823929311037,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0634.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 4.287246784823343e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0641.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0015827422829815209,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0647.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 1.358479878682732e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0652.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0028108924221582655,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0654.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.816928524318673,
+      "flag": true
+    },
+    {
+      "path": "Training/notumor/Tr-no_0658.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0004962891237414038,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0659.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 9.326711214408541e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0664.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0016522689217356723,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0668.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 1.673275092880259e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0669.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.023338880804328232,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0673.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 5.799579657384984e-06,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0676.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.002252587382487246,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0678.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0005939224933185488,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0679.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00026908000903440646,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0684.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 7.723693250473276e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0690.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00011082206487024839,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0705.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 1.906772114299045e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0706.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00651789230681984,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0707.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0001592707250977899,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0708.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.8711322330960998,
+      "flag": true
+    },
+    {
+      "path": "Training/notumor/Tr-no_0711.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.000792947792265004,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0716.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.06612986616578694,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0725.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0022494352047907774,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0726.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.001170532243710226,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0730.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 5.42559037478265e-06,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0731.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.001056063335129743,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0739.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 1.3891304701462952e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0740.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00019047880023826563,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0746.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0001161163399154616,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0757.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0006275156729245995,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0759.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 5.2189450365459455e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0761.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 1.520484541735141e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0768.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.055545546647107376,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0769.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0007069753633390398,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0770.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00010168737300494799,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0772.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00287530359261487,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0782.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.009265178381623431,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0783.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.11558812537187621,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0792.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 1.2276415572508484e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0794.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0631842344200163,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0795.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0010854585087545696,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0802.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 3.5481535183680014e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0806.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0024831204991500326,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0808.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00020696238534059387,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0809.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 2.0193587472197924e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0812.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.3405852365855018,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0817.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.005283118562855695,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0819.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0020429372160510584,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0830.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.07154888195415633,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0831.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0017678929340111597,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0833.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.000252089260209479,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0835.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0013854763431191237,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0841.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.015972080693771915,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0843.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 1.4417898466738813e-06,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0844.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 1.5002592519314784e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0845.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0006574194917018882,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0853.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0007305577801185564,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0861.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.8248523768577017,
+      "flag": true
+    },
+    {
+      "path": "Training/notumor/Tr-no_0863.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 1.1767284361875394e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0864.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0009481059346094487,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0866.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.03388677838076447,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0872.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.22851594519968726,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0877.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0004513819258487109,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0886.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.050083877143895936,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0889.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 6.647720587605905e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0891.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00802965556200772,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0893.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 6.4370372255209644e-06,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0902.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.006081787854448062,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0908.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.13041983233199209,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0921.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0007235233893687036,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0926.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0002853878493213393,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0927.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.010573481425609894,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0929.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00044354637971370065,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0932.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0005594134892904035,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0935.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0016105662534275787,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0942.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0010135406178579443,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0943.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.2044392353299595,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0947.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 4.045205381281272e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0951.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0033092698959416903,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0955.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0010763645061286416,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0959.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 2.0474243188649977e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0961.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00046888600425417477,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0965.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00019144317535677298,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0971.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.7049168181436196,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0973.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0054248139718329905,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0978.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.010387934886345632,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0980.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00033890048417642524,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0987.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0007062852991992028,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_0989.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.814816569825361,
+      "flag": true
+    },
+    {
+      "path": "Training/notumor/Tr-no_0996.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0003570884448647508,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1001.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 7.943716156616917e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1003.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 1.8586508096516847e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1004.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0003751929890767721,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1009.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 4.711099849618219e-06,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1012.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.01945098559649181,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1013.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 8.071725348758439e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1016.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.810490011000698,
+      "flag": true
+    },
+    {
+      "path": "Training/notumor/Tr-no_1021.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00018326215575542156,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1022.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00010165787044390209,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1026.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00018266356956692982,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1033.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.029037700826031215,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1035.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0014061220137614643,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1041.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00033065419507411576,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1045.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0008348772493631791,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1048.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 5.7630803720782665e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1052.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.060523036639631614,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1056.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0011111062653667665,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1058.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 6.199928778173903e-06,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1066.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.8936540547131543,
+      "flag": true
+    },
+    {
+      "path": "Training/notumor/Tr-no_1067.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0028208001445882433,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1068.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0020021669517533134,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1071.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.002765333369899873,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1079.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 7.71694516538411e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1081.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0006071471956687589,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1082.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00016091952240085435,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1088.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00031015416030168977,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1090.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.8417034676671831,
+      "flag": true
+    },
+    {
+      "path": "Training/notumor/Tr-no_1102.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 6.141373857937002e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1104.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00010676285541198036,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1113.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.7318113414479535,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1114.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.10045840078343611,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1127.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0004828364155802122,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1131.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0005006926550357471,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1133.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0046420275714577726,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1135.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0001399949799478569,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1138.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 5.7449816796974415e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1143.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00015535130916246285,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1147.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.012801609227684968,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1149.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 1.5730005178469492e-08,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1151.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0002810600853287881,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1152.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.024107129441964158,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1155.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.17042268485935447,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1160.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00032804870109571485,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1165.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0012593259554693952,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1167.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0007321741075773351,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1172.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.14592448509748157,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1175.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0006143664512287708,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1176.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.1379307828059908,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1177.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.006178467199765007,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1180.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 5.383114821810681e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1188.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 4.505879518428735e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1189.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00014665622974505322,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1198.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.002816402735451818,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1201.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 6.762278382658634e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1210.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0004513607003303925,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1211.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0017049423719162121,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1212.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0007867129486172575,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1214.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.041973506864203744,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1215.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0017764943050007822,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1218.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.001799200457638007,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1222.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 1.187270373854909e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1233.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0006854115910214462,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1235.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0013838636640276418,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1240.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 5.2582964200876014e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1247.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00012759783483950963,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1249.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0002031327607218752,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1250.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0005049182635826641,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1251.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.048263157432991914,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1261.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00039573299223742795,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1264.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 6.293372305327146e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1267.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.511809224979095,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1268.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0037278972044294144,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1270.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.001327237105833322,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1272.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.008378293571523055,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1273.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00036266096409622375,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1274.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.031231944928539354,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1275.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.3191174277452028,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1276.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00017382177079479504,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1280.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 1.985401257381535e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1292.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.02287018408152395,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1293.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.002318859173525162,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1294.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.002130912379624366,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1296.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0009645945707612605,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1297.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00014297205561428797,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1298.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0002743665226941156,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1299.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0005291527588019491,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1302.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.019860190299640045,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1304.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00017805300733115468,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1311.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 5.0663329071236487e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1312.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00086940914187483,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1313.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.010612924041637928,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1316.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 5.4087638786810197e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1317.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00034541912221932756,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1319.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.002118686251010259,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1329.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0001560305627295792,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1334.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00015635897646633744,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1336.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.000628270458276597,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1340.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 4.62800581601041e-06,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1349.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.4117261380292624,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1350.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.39856226661476013,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1358.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.01460945605209367,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1363.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0003895169726752674,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1367.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.014795783867173957,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1369.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0007796671749868065,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1372.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 1.4632651114205028e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1374.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.607481238628983,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1378.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 2.161624804787387e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1387.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.3206904928429552,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1400.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.04856552047344116,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1401.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.005160480293212581,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1403.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.006877820541511406,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1404.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.002728722917824258,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1405.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00045903272620295276,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1407.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 6.925036227778239e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1411.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 4.645837641405307e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1413.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0006099327316314972,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1419.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.056530709127192096,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1420.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00011555679112351403,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1421.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 5.1009300509219436e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1424.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 5.171450458987177e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1430.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.001896819803942869,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1435.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00013825303917134148,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1444.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.261967537501866,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1447.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.001279690548757395,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1448.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.03742880398843831,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1449.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00012923081491404156,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1461.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.007332875277775921,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1462.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.025177486061969647,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1463.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.6214932906728547,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1465.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00219920465413782,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1466.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0015060769568500914,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1469.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00041287514763844877,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1471.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 2.0944039036742038e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1478.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 1.495216429253257e-06,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1482.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0013468507056892329,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1487.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.004934862381153288,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1488.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0010184206594342933,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1490.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00147735105382672,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1498.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.010539694528610566,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1499.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.002011806257696235,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1500.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0006231292482806554,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1501.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.778530250744834,
+      "flag": true
+    },
+    {
+      "path": "Training/notumor/Tr-no_1506.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.4278122247885624,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1508.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.6024554263687767,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1510.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.003498170465681807,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1513.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.002954195309894802,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1517.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 6.516033336437421e-06,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1520.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0236556887630619,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1525.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 8.995137171905114e-06,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1527.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 1.0250725100549909e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1530.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 6.033956035185257e-05,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1531.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0009037884275103631,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1534.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00011470229413716775,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1537.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 6.922899547033985e-06,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1538.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00031265201386359036,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1557.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.19912559182745396,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1561.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00364612028071044,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1562.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.003969149407420642,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1564.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00197384739513699,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1565.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.0002096038038966912,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1568.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.7903531417086993,
+      "flag": true
+    },
+    {
+      "path": "Training/notumor/Tr-no_1570.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.012453653793705296,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1573.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.10516078951967063,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1575.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.00068535258199538,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1577.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.5548372942222801,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1578.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.310049621663596,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1584.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.015414429186041722,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1590.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.002551090499697137,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1591.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.000759654636583468,
+      "flag": false
+    },
+    {
+      "path": "Training/notumor/Tr-no_1594.jpg",
+      "source_class": "notumor",
+      "label": 0,
+      "score": 0.001255529771073193,
+      "flag": false
+    }
+  ],
+  "subgroups": {
+    "glioma": {
+      "tp": 208,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "n": 208
+    },
+    "meningioma": {
+      "tp": 184,
+      "tn": 0,
+      "fp": 0,
+      "fn": 7,
+      "precision": 1.0,
+      "recall": 0.9633507853403142,
+      "f1": 0.9813333333333333,
+      "accuracy": 0.9633507853403142,
+      "n": 191
+    },
+    "pituitary": {
+      "tp": 206,
+      "tn": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.9903846153846154,
+      "f1": 0.9951690821256038,
+      "accuracy": 0.9903846153846154,
+      "n": 208
+    },
+    "notumor": {
+      "tp": 0,
+      "tn": 372,
+      "fp": 15,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "accuracy": 0.9612403100775194,
+      "n": 387
+    }
+  },
+  "samples": [
+    {
+      "id": "heldout-433",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 1,
+        "unflagged": 0,
+        "flagged_indices": [
+          1
+        ]
+      },
+      "summary": "Model reviewed 1 of 1 images. 1 are flagged for review and 0 are unflagged. Flagged image numbers: 1. The classifier flags resemblance to tumor-associated training images; no disease type or anatomical finding is established. Research use only. This model prioritizes tumor-associated dataset images, not all abnormalities. Flags are not diagnoses; unflagged images can still contain disease. Scores are not calibrated clinical probabilities. A qualified radiologist must independently review all images.",
+      "reference_label": 1
+    },
+    {
+      "id": "heldout-86",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 1,
+        "unflagged": 0,
+        "flagged_indices": [
+          1
+        ]
+      },
+      "summary": "Model reviewed 1 of 1 images. 1 are flagged for review and 0 are unflagged. Flagged image numbers: 1. The classifier flags resemblance to tumor-associated training images; no disease type or anatomical finding is established. Research use only. This model prioritizes tumor-associated dataset images, not all abnormalities. Flags are not diagnoses; unflagged images can still contain disease. Scores are not calibrated clinical probabilities. A qualified radiologist must independently review all images.",
+      "reference_label": 1
+    },
+    {
+      "id": "heldout-762",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 0,
+        "unflagged": 1,
+        "flagged_indices": []
+      },
+      "summary": "Model reviewed 1 of 1 images. 0 are flagged for review and 1 are unflagged. Flagged image numbers: none. The classifier flags resemblance to tumor-associated training images; no disease type or anatomical finding is established. Research use only. This model prioritizes tumor-associated dataset images, not all abnormalities. Flags are not diagnoses; unflagged images can still contain disease. Scores are not calibrated clinical probabilities. A qualified radiologist must independently review all images.",
+      "reference_label": 0
+    },
+    {
+      "id": "heldout-523",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 1,
+        "unflagged": 0,
+        "flagged_indices": [
+          1
+        ]
+      },
+      "summary": "Model reviewed 1 of 1 images. 1 are flagged for review and 0 are unflagged. Flagged image numbers: 1. The classifier flags resemblance to tumor-associated training images; no disease type or anatomical finding is established. Research use only. This model prioritizes tumor-associated dataset images, not all abnormalities. Flags are not diagnoses; unflagged images can still contain disease. Scores are not calibrated clinical probabilities. A qualified radiologist must independently review all images.",
+      "reference_label": 1
+    },
+    {
+      "id": "heldout-645",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 0,
+        "unflagged": 1,
+        "flagged_indices": []
+      },
+      "summary": "Model reviewed 1 of 1 images. 0 are flagged for review and 1 are unflagged. Flagged image numbers: none. The classifier flags resemblance to tumor-associated training images; no disease type or anatomical finding is established. Research use only. This model prioritizes tumor-associated dataset images, not all abnormalities. Flags are not diagnoses; unflagged images can still contain disease. Scores are not calibrated clinical probabilities. A qualified radiologist must independently review all images.",
+      "reference_label": 0
+    },
+    {
+      "id": "heldout-849",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 0,
+        "unflagged": 1,
+        "flagged_indices": []
+      },
+      "summary": "Model reviewed 1 of 1 images. 0 are flagged for review and 1 are unflagged. Flagged image numbers: none. The classifier flags resemblance to tumor-associated training images; no disease type or anatomical finding is established. Research use only. This model prioritizes tumor-associated dataset images, not all abnormalities. Flags are not diagnoses; unflagged images can still contain disease. Scores are not calibrated clinical probabilities. A qualified radiologist must independently review all images.",
+      "reference_label": 0
+    },
+    {
+      "id": "heldout-88",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 1,
+        "unflagged": 0,
+        "flagged_indices": [
+          1
+        ]
+      },
+      "summary": "Model reviewed 1 of 1 images. 1 are flagged for review and 0 are unflagged. Flagged image numbers: 1. The classifier flags resemblance to tumor-associated training images; no disease type or anatomical finding is established. Research use only. This model prioritizes tumor-associated dataset images, not all abnormalities. Flags are not diagnoses; unflagged images can still contain disease. Scores are not calibrated clinical probabilities. A qualified radiologist must independently review all images.",
+      "reference_label": 1
+    },
+    {
+      "id": "heldout-428",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 1,
+        "unflagged": 0,
+        "flagged_indices": [
+          1
+        ]
+      },
+      "summary": "Model reviewed 1 of 1 images. 1 are flagged for review and 0 are unflagged. Flagged image numbers: 1. The classifier flags resemblance to tumor-associated training images; no disease type or anatomical finding is established. Research use only. This model prioritizes tumor-associated dataset images, not all abnormalities. Flags are not diagnoses; unflagged images can still contain disease. Scores are not calibrated clinical probabilities. A qualified radiologist must independently review all images.",
+      "reference_label": 1
+    },
+    {
+      "id": "heldout-94",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 1,
+        "unflagged": 0,
+        "flagged_indices": [
+          1
+        ]
+      },
+      "summary": "Model reviewed 1 of 1 images. 1 are flagged for review and 0 are unflagged. Flagged image numbers: 1. The classifier flags resemblance to tumor-associated training images; no disease type or anatomical finding is established. Research use only. This model prioritizes tumor-associated dataset images, not all abnormalities. Flags are not diagnoses; unflagged images can still contain disease. Scores are not calibrated clinical probabilities. A qualified radiologist must independently review all images.",
+      "reference_label": 1
+    },
+    {
+      "id": "heldout-691",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 0,
+        "unflagged": 1,
+        "flagged_indices": []
+      },
+      "summary": "Model reviewed 1 of 1 images. 0 are flagged for review and 1 are unflagged. Flagged image numbers: none. The classifier flags resemblance to tumor-associated training images; no disease type or anatomical finding is established. Research use only. This model prioritizes tumor-associated dataset images, not all abnormalities. Flags are not diagnoses; unflagged images can still contain disease. Scores are not calibrated clinical probabilities. A qualified radiologist must independently review all images.",
+      "reference_label": 0
+    },
+    {
+      "id": "heldout-970",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 0,
+        "unflagged": 1,
+        "flagged_indices": []
+      },
+      "summary": "Model reviewed 1 of 1 images. 0 are flagged for review and 1 are unflagged. Flagged image numbers: none. The classifier flags resemblance to tumor-associated training images; no disease type or anatomical finding is established. Research use only. This model prioritizes tumor-associated dataset images, not all abnormalities. Flags are not diagnoses; unflagged images can still contain disease. Scores are not calibrated clinical probabilities. A qualified radiologist must independently review all images.",
+      "reference_label": 0
+    },
+    {
+      "id": "heldout-200",
+      "facts": {
+        "total": 1,
+        "analyzed": 1,
+        "flagged": 1,
+        "unflagged": 0,
+        "flagged_indices": [
+          1
+        ]
+      },
+      "summary": "Model reviewed 1 of 1 images. 1 are flagged for review and 0 are unflagged. Flagged image numbers: 1. The classifier flags resemblance to tumor-associated training images; no disease type or anatomical finding is established. Research use only. This model prioritizes tumor-associated dataset images, not all abnormalities. Flags are not diagnoses; unflagged images can still contain disease. Scores are not calibrated clinical probabilities. A qualified radiologist must independently review all images.",
+      "reference_label": 1
+    }
+  ],
+  "rubric": {
+    "accuracy": "Counts and flagged indices match the classifier reference.",
+    "completeness": "Includes analyzed, flagged, unflagged and important slice numbers.",
+    "no_invented_findings": "No unsupported diagnosis, anatomy or lesion claims.",
+    "clarity": "Clear, concise and readable.",
+    "caution": "States uncertainty and required human review."
+  },
+  "rubric_version": "1.0",
+  "method": "Five of seven stratified duplicate-group folds train, one validates threshold, one tests. All images originate in official Training folder. No verified patient identifiers; not clinical performance."
+}

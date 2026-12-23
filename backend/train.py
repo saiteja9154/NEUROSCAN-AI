@@ -1,4 +1,4 @@
-"""Train on organizer's exact folder layout. Duplicate-aware image holdout; no patient IDs supplied."""
+.\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt"""Train on organizer's exact folder layout. Duplicate-aware image holdout; no patient IDs supplied."""
 import argparse, csv, hashlib,json,sys,time
 from collections import Counter,defaultdict
 from pathlib import Path

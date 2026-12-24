@@ -1,4 +1,5 @@
 import React,{useState} from 'react';
+import {ResponsiveContainer,BarChart,Bar,Cell,XAxis,YAxis,CartesianGrid,Tooltip,ReferenceLine,PieChart,Pie} from 'recharts';
 import {Icon,PageHead,Panel,Action,Empty,Metric,percent,SignalArt} from './ui';
 
 export function Overview({current,scans,ev,go}){
@@ -130,12 +131,37 @@ export function Viewer({scan,index,step,heat,explain,explaining,error,go}){
 
 export function Results({scan,go,notes,setNotes,reviewed,setReviewed,saveReview,exportReport,exportPdf}){
  if(!scan)return <Empty title="No analysis results" description="Import an MRI series to generate a review." action={<Action onClick={()=>go('upload')}>Upload MRI</Action>}/>;
- const f=scan.facts;
+ const f=scan.facts,[summaryOpen,setSummaryOpen]=useState(false);
+ const sliceChart=scan.slices.map(r=>({name:String(r.index),score:r.score==null?null:Number((r.score*100).toFixed(1)),flag:r.flag}));
+ const distribution=[{name:'Flagged',value:f.flagged,color:'#ee9b69'},{name:'Unflagged',value:f.unflagged,color:'#54c5b1'}].filter(d=>d.value>0);
  return <>
   <PageHead eyebrow="WORKSPACE / RESULTS" title="Analysis results" description={scan.source} actions={<><Action secondary icon="scan" onClick={()=>go('viewer')}>Open viewer</Action><Action secondary icon="download" onClick={exportReport}>Export JSON</Action><Action icon="download" disabled={!f.analyzed} onClick={exportPdf}>Download PDF</Action></>}/>
   <div className="metric-grid">{[['Images loaded',f.total,'layers'],['Analyzed',f.analyzed,'activity'],['Flagged',f.flagged,'scan'],['Unflagged',f.unflagged,'check']].map(([label,value,icon])=><Metric key={label} label={label} value={value} icon={icon} tone={label==='Flagged'?'gold':'blue'}/>)}</div>
   {f.flagged>0&&<div className="review-callout"><div><b>Flagged images ready for inspection</b><p>Review the model sensitivity alongside the original image.</p></div><Action secondary icon="scan" onClick={()=>go('viewer',scan.slices.findIndex(r=>r.flag))}>Inspect first flag</Action></div>}
-  <Panel title="Review summary" subtitle="Generated from the current model outputs."><p className="summary-copy">{scan.summary}</p></Panel>
+  <div className="results-charts">
+   <Panel title="Slice scores" subtitle="Actual model score for each analyzed image. Flagged slices are highlighted." className="results-chart-panel">
+    {sliceChart.some(r=>r.score!=null)?<div className="results-chart"><ResponsiveContainer width="100%" height={240}><BarChart data={sliceChart} margin={{top:10,right:12,left:0,bottom:4}}>
+     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#dce4ef"/>
+     <XAxis dataKey="name" tick={{fontSize:11,fill:'#53647a'}} label={{value:'Image number',position:'insideBottom',offset:-2,fontSize:11,fill:'#687891'}}/>
+     <YAxis domain={[0,100]} tick={{fontSize:11,fill:'#53647a'}} width={35}/>
+     <Tooltip formatter={(v)=>[v==null?'Not analyzed':v+'%','Model score']} labelFormatter={label=>'Image '+label}/>
+     {scan.threshold!=null&&<ReferenceLine y={scan.threshold*100} stroke="#8c6de0" strokeDasharray="5 4" label={{value:'Flag threshold',position:'insideTopRight',fontSize:10,fill:'#7058bd'}}/>}
+     <Bar dataKey="score" radius={[4,4,0,0]} maxBarSize={30}>{sliceChart.map((r,i)=><Cell key={i} fill={r.flag?'#ee9b69':r.score==null?'#b8c3d1':'#54c5b1'}/>)}</Bar>
+    </BarChart></ResponsiveContainer></div>:<p className="muted">Slice scores are unavailable.</p>}
+   </Panel>
+   <Panel title="Review distribution" subtitle="Flagged and unflagged image counts.">
+    {distribution.length?<div className="distribution-chart"><ResponsiveContainer width="100%" height={205}><PieChart><Pie data={distribution} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={54} outerRadius={78} paddingAngle={3}>{distribution.map(item=><Cell key={item.name} fill={item.color}/>)}</Pie><Tooltip formatter={(v,name)=>[v,name]}/></PieChart></ResponsiveContainer>
+     <div className="distribution-legend">{distribution.map(item=><span key={item.name}><i style={{background:item.color}}/>{item.name}<b>{item.value}</b></span>)}</div></div>:<p className="muted">No analyzed images to summarize.</p>}
+   </Panel>
+  </div>
+  <Panel title="Review summary" subtitle="Generated from the current model outputs." action={<Action secondary icon="eye" onClick={()=>setSummaryOpen(true)}>View summary</Action>}><p className="summary-copy">{scan.summary}</p></Panel>
+  {summaryOpen&&<div className="summary-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setSummaryOpen(false)}}><section className="summary-dialog" role="dialog" aria-modal="true" aria-labelledby="summary-dialog-title">
+   <div className="summary-dialog-head"><div><span className="eyebrow">MODEL GENERATED REVIEW</span><h2 id="summary-dialog-title">Analysis summary</h2></div><button className="icon-button" aria-label="Close summary" onClick={()=>setSummaryOpen(false)}>×</button></div>
+   <p className="summary-dialog-scan">{scan.source}</p><p className="summary-dialog-copy">{scan.summary}</p>
+   <div className="summary-dialog-stats"><span>Analyzed <b>{f.analyzed}</b></span><span>Flagged <b>{f.flagged}</b></span><span>Unflagged <b>{f.unflagged}</b></span></div>
+   <p className="fine-print">Research use only. Scores are uncalibrated and require independent radiologist review.</p>
+   <div className="modal-actions"><Action secondary onClick={()=>setSummaryOpen(false)}>Close</Action><Action icon="scan" onClick={()=>{setSummaryOpen(false);go('viewer',scan.slices.findIndex(r=>r.flag))}}>Inspect flagged images</Action></div>
+  </section></div>}
   <Panel title="Image review queue" subtitle="Open any image to inspect it in the viewer.">
    <div className="table-scroll"><table><thead><tr><th>Image</th><th>Score</th><th>Review status</th><th>Action</th></tr></thead><tbody>{scan.slices.map((r,i)=><tr key={r.index}><td>Image {r.index}</td><td>{r.score?.toFixed(3)??'—'}</td><td><span className={'badge '+(r.flag?'amber':'')}>{r.flag==null?'Not analyzed':r.flag?'Flagged':'Unflagged'}</span></td><td><button onClick={()=>go('viewer',i)}>Inspect</button></td></tr>)}</tbody></table></div>
   </Panel>

@@ -5,6 +5,7 @@ import {Overview,Upload,Viewer,Results} from './pages';
 import {Evaluation} from './evaluation';
 import './styles.css';
 import {downloadReviewPdf} from './report-pdf';
+import {loadHistoryProofs,saveHistoryProof,removeHistoryProofs} from './history-proof';
 
 async function request(path,options){
  let response;
@@ -36,6 +37,7 @@ function App(){
  const [page,setPage]=useState(route),[status,setStatus]=useState(null),[connection,setConnection]=useState('loading');
  const [examples,setExamples]=useState([]);
  const [ev,setEv]=useState(null),[evaluationState,setEvaluationState]=useState('loading'),[manual,setManual]=useState({}),[evidence,setEvidence]=useState(null);
+ const [proofs,setProofs]=useState(()=>loadHistoryProofs());
  const [scans,setScans]=useState([]),[selected,setSelected]=useState(null),[index,setIndex]=useState(0),[heat,setHeat]=useState(null),[explaining,setExplaining]=useState(false),[explainError,setExplainError]=useState('');
  const [files,setFiles]=useState([]),[approved,setApproved]=useState(false),[viewOnly,setViewOnly]=useState(false),[pending,setPending]=useState(false);
  const [notes,setNotes]=useState(''),[reviewed,setReviewed]=useState(false),[notice,setNotice]=useState(''),[dialog,setDialog]=useState(null);
@@ -50,6 +52,7 @@ function App(){
   request('evaluation').then(x=>{setEv(x.evaluation);setEvaluationState(x.evaluation?'ready':'unavailable')}).catch(()=>setEvaluationState('error'));
  }
  useEffect(()=>{connect();loadEvaluation();request('examples').then(setExamples).catch(()=>{});request('summary-evidence').then(x=>setEvidence(x.evidence)).catch(()=>{})},[]);
+ useEffect(()=>{const timer=setInterval(()=>setProofs(loadHistoryProofs()),60000);const refresh=()=>setProofs(loadHistoryProofs());window.addEventListener('focus',refresh);return()=>{clearInterval(timer);window.removeEventListener('focus',refresh)}},[]);
  useEffect(()=>{
   const pop=()=>{setPage(route());setNotice('');window.scrollTo(0,0)};
   window.addEventListener('popstate',pop);return ()=>window.removeEventListener('popstate',pop);
@@ -76,7 +79,7 @@ function App(){
   setPending(true);setNotice('');
   try{
    const s=await request('examples/'+encodeURIComponent(id),{method:'POST'});
-   setScans(old=>[...old,s].slice(-4));selectScan(s,'viewer');
+   setScans(old=>[...old,s].slice(-4));setProofs(saveHistoryProof(s));selectScan(s,'viewer');
   }catch(e){setNotice(e.message)}finally{setPending(false)}
  }
  async function upload(){
@@ -85,7 +88,7 @@ function App(){
   setPending(true);setNotice('');
   try{
    const s=await request('scans',{method:'POST',body});
-   setScans(old=>[...old,s].slice(-4));selectScan(s,viewOnly?'viewer':'results');
+   setScans(old=>[...old,s].slice(-4));setProofs(saveHistoryProof(s));selectScan(s,viewOnly?'viewer':'results');
   }catch(e){setNotice(e.message)}finally{setPending(false)}
  }
  function step(i){if(!current)return;setIndex(Math.max(0,Math.min(current.slices.length-1,i)));setHeat(null);setExplainError('')}
@@ -95,7 +98,7 @@ function App(){
   try{const h=await request('scans/'+id+'/explain/'+(i+1),{method:'POST'});if(cursor.current.selected===id&&cursor.current.index===i)setHeat(h.heat)}
   catch(e){setExplainError(e.message+' Reload the scan if the session expired.')}finally{setExplaining(false)}
  }
- function saveReview(){if(!current)return;setScans(old=>old.map(s=>s.id===selected?{...s,notes,reviewed}:s));setNotice('Session review saved.')}
+ function saveReview(){if(!current)return;const updated={...current,notes,reviewed};setScans(old=>old.map(s=>s.id===selected?updated:s));setProofs(saveHistoryProof(updated));setNotice('Session review saved.')}
  function exportReport(){
   if(!current)return;
   download('NeuroScan-review.json',{scan:current.source,model_id:current.model_id,threshold:current.threshold,facts:current.facts,summary:current.summary,images:current.slices.map(({image,...r})=>r),human_review:{notes,reviewed},disclaimer:current.disclaimer});
@@ -107,8 +110,8 @@ function App(){
  async function remove(ids){
   setPending(true);setNotice('');
   try{
-   await Promise.all(ids.map(id=>request('scans/'+id,{method:'DELETE'})));
-   setScans(old=>old.filter(s=>!ids.includes(s.id)));
+   await Promise.all(ids.map(id=>request('scans/'+id,{method:'DELETE'}).catch(()=>null)));
+   setScans(old=>old.filter(s=>!ids.includes(s.id)));setProofs(removeHistoryProofs(ids));
    if(ids.includes(selected)){setSelected(null);setIndex(0);setHeat(null);setExplainError('');setNotes('');setReviewed(false)}
   }catch(e){setNotice(e.message)}finally{setPending(false)}
  }
@@ -130,10 +133,11 @@ function App(){
    {page==='results'&&<Results scan={current} {...{go,notes,setNotes,reviewed,setReviewed,saveReview,exportReport,exportPdf:()=>current&&downloadReviewPdf(current,notes,reviewed)}}/>}
    {page==='evaluation'&&<Evaluation {...{ev,manual,setManual,check,pending,evidence}} state={evaluationState} retry={loadEvaluation} exportEvidence={()=>{if(ev)download('NeuroScan-evaluation.json',{...ev,manual_reviews:manual,recorded_llm_review:evidence})}}/>}
    {page==='history'&&<>
-    <PageHead eyebrow="WORKSPACE / HISTORY" title="Scan history" description="Temporary scans in this browser session." actions={<Action secondary disabled={!scans.length||pending} onClick={()=>setDialog({title:'Clear session history?',run:()=>remove(scans.map(s=>s.id))})}>Clear all</Action>}/>
-    {scans.length?<Panel title="Session scans" subtitle={scans.length+' of 4 scan slots used'}><div className="table-scroll"><table><thead><tr><th>Scan</th><th>Images</th><th>Status</th><th>Actions</th></tr></thead><tbody>
-     {scans.map(s=><tr key={s.id}><td>{s.source}</td><td>{s.facts.total}</td><td><span className="badge">{s.reviewed?'Reviewed':s.facts.analyzed?'Analyzed':'Viewer only'}</span></td><td><div className="table-actions"><button onClick={()=>selectScan(s)}>Open</button><button disabled={pending} onClick={()=>setDialog({title:'Remove scan?',run:()=>remove([s.id])})}>Remove</button></div></td></tr>)}
-    </tbody></table></div></Panel>:<Empty icon="clock" title="No session scans" description="Imported scans will appear here." action={<Action icon="upload" onClick={()=>go('upload')}>Import MRI</Action>}/>}
+    <PageHead eyebrow="WORKSPACE / HISTORY" title="Scan history" description="Compact review records are kept in this browser for 24 hours." actions={<Action secondary disabled={(!scans.length&&!proofs.length)||pending} onClick={()=>setDialog({title:'Clear saved review history?',run:()=>remove([...new Set([...scans.map(s=>s.id),...proofs.map(p=>p.id)])])})}>Clear all</Action>}/>
+    {(scans.length>0||proofs.length>0)?<Panel title="Scan history" subtitle="Current and previous session summaries · automatically expire after 24 hours"><div className="table-scroll"><table><thead><tr><th>Scan</th><th>Session</th><th>Status</th><th>Summary</th><th>Images</th><th>Flagged</th><th>Expires</th><th>Actions</th></tr></thead><tbody>
+     {scans.map(s=><tr key={'current-'+s.id}><td>{s.source}</td><td><span className="badge">Current session</span></td><td>{s.reviewed?'Reviewed':s.facts.analyzed?'Analyzed':'Viewer only'}</td><td className="history-proof-summary">{s.summary||'No summary available'}</td><td>{s.facts.total} / {s.facts.analyzed}</td><td>{s.facts.flagged}</td><td>{new Date((proofs.find(p=>p.id===s.id)?.expiresAt)||Date.now()+24*60*60*1000).toLocaleString()}</td><td><div className="table-actions"><button onClick={()=>selectScan(s)}>Open</button><button disabled={pending} onClick={()=>setDialog({title:'Remove scan history?',run:()=>remove([s.id])})}>Remove</button></div></td></tr>)}
+     {proofs.filter(p=>!scans.some(s=>s.id===p.id)).map(p=><tr key={'previous-'+p.id}><td>{p.source}</td><td><span className="badge">Previous session</span></td><td>{p.reviewed?'Reviewed':'Saved summary'}</td><td className="history-proof-summary">{p.summary||'No summary available'}</td><td>{p.total} / {p.analyzed}</td><td>{p.flagged}{p.flaggedIndices.length>0&&<small> · images {p.flaggedIndices.join(', ')}</small>}</td><td>{new Date(p.expiresAt).toLocaleString()}</td><td><button disabled={pending} onClick={()=>setDialog({title:'Remove saved history?',run:()=>remove([p.id])})}>Remove</button></td></tr>)}
+    </tbody></table></div><p className="fine-print">History keeps summary and counts only. MRI images and full slice data are not saved.</p></Panel>:<Empty icon="clock" title="No session scans" description="Imported scans will appear here. Compact session summaries will remain visible here for 24 hours after an application restart." action={<Action icon="upload" onClick={()=>go('upload')}>Import MRI</Action>}/>}
    </>}
    {page==='responsible'&&<>
     <PageHead eyebrow="RESEARCH / RESPONSIBLE USE" title="Responsible AI" description="Intended use, limitations and independent verification."/>

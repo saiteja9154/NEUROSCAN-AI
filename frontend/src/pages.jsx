@@ -78,11 +78,13 @@ export function Sensitivity({heat,opacity=.42}){
    const x0=Math.floor(gx),y0=Math.floor(gy),x1=Math.min(x0+1,cols-1),y1=Math.min(y0+1,rows-1);
    const dx=gx-x0,dy=gy-y0;
    const v=(heat[y0][x0]*(1-dx)+heat[y0][x1]*dx)*(1-dy)+(heat[y1][x0]*(1-dx)+heat[y1][x1]*dx)*dy;
-   const t=clamp(v/peak,1);
+   // Gamma scaling lifts measured low-strength regions without changing their
+   // ordering; all opacity still comes from the model's occlusion scores.
+   const t=Math.sqrt(clamp(v/peak,1));
    let k=0;while(k<sensitivityStops.length-2&&t>sensitivityStops[k+1][0])k++;
    const lo=sensitivityStops[k],hi=sensitivityStops[k+1],mix=(t-lo[0])/(hi[0]-lo[0]),i=(y*size+x)*4;
    for(let c=1;c<=3;c++)pixels.data[i+c-1]=Math.round(lo[c]+mix*(hi[c]-lo[c]));
-   pixels.data[i+3]=Math.round(255*.42*t);
+   pixels.data[i+3]=Math.round(255*.58*t);
   }
   ctx.putImageData(pixels,0,0);
  },[heat,peak]);

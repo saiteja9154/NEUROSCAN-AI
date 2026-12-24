@@ -80,18 +80,18 @@ export function Sensitivity({heat,opacity=.42}){
    const v=(heat[y0][x0]*(1-dx)+heat[y0][x1]*dx)*(1-dy)+(heat[y1][x0]*(1-dx)+heat[y1][x1]*dx)*dy;
    // Gamma scaling lifts measured low-strength regions without changing their
    // ordering; all opacity still comes from the model's occlusion scores.
-   const t=Math.sqrt(clamp(v/peak,1));
+   const t=Math.pow(clamp(v/peak,1),.35);
    let k=0;while(k<sensitivityStops.length-2&&t>sensitivityStops[k+1][0])k++;
    const lo=sensitivityStops[k],hi=sensitivityStops[k+1],mix=(t-lo[0])/(hi[0]-lo[0]),i=(y*size+x)*4;
    for(let c=1;c<=3;c++)pixels.data[i+c-1]=Math.round(lo[c]+mix*(hi[c]-lo[c]));
-   pixels.data[i+3]=Math.round(255*.58*t);
+   pixels.data[i+3]=Math.round(255*.85*t);
   }
   ctx.putImageData(pixels,0,0);
  },[heat,peak]);
  return heat&&peak>=.000001?<canvas ref={canvas} className="heat-overlay" width="512" height="512" style={{opacity}} aria-label="AI Attention Region derived from model sensitivity"/>:null;
 }
 export function Viewer({scan,index,step,heat,explain,explaining,error,go}){
- const [compare,setCompare]=useState(false),[zoom,setZoom]=useState(100),[brightness,setBrightness]=useState(100),[contrast,setContrast]=useState(100),[filter,setFilter]=useState("all"),[highlightVisible,setHighlightVisible]=useState(true),[opacity,setOpacity]=useState(42);
+ const [compare,setCompare]=useState(false),[zoom,setZoom]=useState(100),[brightness,setBrightness]=useState(100),[contrast,setContrast]=useState(100),[filter,setFilter]=useState("all"),[highlightVisible,setHighlightVisible]=useState(true),[opacity,setOpacity]=useState(70);
  const safeIndex=scan?.slices?.length?Math.max(0,Math.min(index,scan.slices.length-1)):0;
  const row=scan?.slices?.[safeIndex];
  useEffect(()=>{if(row){setHighlightVisible(true);if(row.flag===true&&!heat&&!explaining)explain()}},[scan?.id,row?.index,row?.flag]);
@@ -111,7 +111,7 @@ export function Viewer({scan,index,step,heat,explain,explaining,error,go}){
     <div className="viewer-tools">
      {[['Zoom',zoom,setZoom,50,200,10],['Brightness',brightness,setBrightness,50,150,5],['Contrast',contrast,setContrast,50,180,5]].map(([name,value,setValue,min,max,stepSize])=><label key={name}>{name}<input aria-label={name} type="range" min={min} max={max} step={stepSize} value={value} onChange={e=>setValue(+e.target.value)}/><span>{value}%</span></label>)}
      {row.score!=null&&<label className="highlight-toggle"><input type="checkbox" aria-label="AI highlighting" checked={highlightVisible} onChange={e=>{const enabled=e.target.checked;setHighlightVisible(enabled);if(enabled&&!heat&&!explaining)explain()}}/>AI highlighting</label>}
-     {row.score!=null&&<label>Highlight opacity<input aria-label="Highlight opacity" type="range" min="10" max="75" step="5" value={opacity} onChange={e=>setOpacity(+e.target.value)}/><span>{opacity}%</span></label>}
+     {row.score!=null&&<label>Highlight opacity<input aria-label="Highlight opacity" type="range" min="25" max="100" step="5" value={opacity} onChange={e=>setOpacity(+e.target.value)}/><span>{opacity}%</span></label>}
      <button onClick={()=>{setZoom(100);setBrightness(100);setContrast(100)}}>Reset view</button>
     </div>
     <div className="console-controls"><button disabled={!safeIndex} onClick={()=>step(safeIndex-1)}>Previous</button><input aria-label="Select image" type="range" min="0" max={scan.slices.length-1} value={safeIndex} onChange={e=>step(+e.target.value)}/><button disabled={safeIndex===scan.slices.length-1} onClick={()=>step(safeIndex+1)}>Next</button></div>

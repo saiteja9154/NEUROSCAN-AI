@@ -1,4 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
+import {AnimatePresence,LazyMotion,m,domAnimation,useReducedMotion} from 'motion/react';
 import {createRoot} from 'react-dom/client';
 import {Brand,Icon,Action,Panel,PageHead,Empty,destinations} from './ui';
 import {Overview,Upload,Viewer,Results} from './pages';
@@ -32,7 +33,21 @@ function Confirm({item,close}){
   <div className="modal-actions"><Action secondary onClick={close}>Cancel</Action><button className="button danger" onClick={()=>{close();item.run()}}>Remove</button></div>
  </>}</dialog>;
 }
+function HistoryTable({scans,proofs,pending,selectScan,requestRemove}){
+ const [query,setQuery]=useState(''),[session,setSession]=useState('all'),[sort,setSort]=useState('soonest'),[page,setPage]=useState(0);
+ const rows=[...scans.map(s=>({id:s.id,type:'current',source:s.source,summary:s.summary,reviewed:s.reviewed,total:s.facts.total,analyzed:s.facts.analyzed,flagged:s.facts.flagged,expires:proofs.find(p=>p.id===s.id)?.expiresAt||Date.now()+86400000,scan:s})),...proofs.filter(p=>!scans.some(s=>s.id===p.id)).map(p=>({id:p.id,type:'previous',source:p.source,summary:p.summary,reviewed:p.reviewed,total:p.total,analyzed:p.analyzed,flagged:p.flagged,expires:p.expiresAt,proof:p}))];
+ const filtered=rows.filter(r=>(session==='all'||r.type===session)&&(!query||`${r.source} ${r.summary}`.toLowerCase().includes(query.trim().toLowerCase()))).sort((a,b)=>sort==='name'?a.source.localeCompare(b.source):sort==='flagged'?b.flagged-a.flagged:sort==='latest'?b.expires-a.expires:a.expires-b.expires);
+ const size=8,last=Math.max(0,Math.ceil(filtered.length/size)-1),p=Math.min(page,last);
+ return <Panel title="Scan history" subtitle="Current and previous session summaries · automatically expire after 24 hours">
+  <div className="history-tools"><label className="history-search">Search scans<input type="search" value={query} placeholder="Scan name or summary" onChange={e=>{setQuery(e.target.value);setPage(0)}}/></label><label>Session<select value={session} onChange={e=>{setSession(e.target.value);setPage(0)}}><option value="all">All sessions</option><option value="current">Current</option><option value="previous">Previous</option></select></label><label>Sort<select value={sort} onChange={e=>{setSort(e.target.value);setPage(0)}}><option value="soonest">Expires soonest</option><option value="latest">Expires latest</option><option value="name">Scan name</option><option value="flagged">Flagged count</option></select></label></div>
+  {filtered.length?<><div className="table-scroll"><table><thead><tr><th>Scan</th><th>Session</th><th>Status</th><th>Summary</th><th>Images</th><th>Flagged</th><th>Expires</th><th>Actions</th></tr></thead><tbody>
+   {filtered.slice(p*size,(p+1)*size).map(r=><tr key={r.type+'-'+r.id}><td>{r.source}</td><td><span className="badge">{r.type==='current'?'Current session':'Previous session'}</span></td><td>{r.reviewed?'Reviewed':r.type==='current'?(r.analyzed?'Analyzed':'Viewer only'):'Saved summary'}</td><td className="history-proof-summary">{r.summary||'No summary available'}</td><td>{r.total} / {r.analyzed}</td><td>{r.flagged}{r.proof?.flaggedIndices?.length>0&&<small> · images {r.proof.flaggedIndices.join(', ')}</small>}</td><td>{new Date(r.expires).toLocaleString()}</td><td><div className="table-actions">{r.scan&&<button onClick={()=>selectScan(r.scan)}>Open</button>}<button disabled={pending} onClick={()=>requestRemove(r.id)}>Remove</button></div></td></tr>)}
+  </tbody></table></div><div className="pagination"><span>{filtered.length} saved scans · Page {p+1} of {last+1}</span><div><button disabled={!p} onClick={()=>setPage(p-1)}>Previous</button><button disabled={p>=last} onClick={()=>setPage(p+1)}>Next</button></div></div></>:<p className="history-empty">No scans match those filters.</p>}
+  <p className="fine-print">History keeps summary and counts only. MRI images and full slice data are not saved.</p>
+ </Panel>;
+}
 function App(){
+ const prefersReducedMotion=useReducedMotion();
  const [collapsed,setCollapsed]=useState(()=>window.matchMedia('(max-width: 760px)').matches);
  const [page,setPage]=useState(route),[status,setStatus]=useState(null),[connection,setConnection]=useState('loading');
  const [examples,setExamples]=useState([]);
@@ -127,24 +142,28 @@ function App(){
   <main id="main-content" tabIndex={-1} className="workspace">
    {connection==='offline'&&<div className="alert" role="alert">Local server unavailable. <button onClick={connect}>Reconnect</button></div>}
    {notice&&<div className="alert" role="status">{notice}<button className="icon-button" aria-label="Dismiss message" onClick={()=>setNotice('')}><Icon name="close" size={16}/></button></div>}
-   {page==='overview'&&<Overview {...{current,scans,ev,go}}/>}
+   <LazyMotion features={domAnimation}><AnimatePresence mode="wait" initial={false}><m.div key={page} className="route-transition" initial={prefersReducedMotion?false:{opacity:0,y:7}} animate={{opacity:1,y:0}} exit={prefersReducedMotion?undefined:{opacity:0,y:-4}} transition={{duration:prefersReducedMotion?0:.18,ease:"easeOut"}}>
+   {page==='overview'&&<Overview {...{current,scans,ev,go}} openScan={scan=>selectScan(scan)}/>}
    {page==='upload'&&<Upload {...{files,choose,approved,setApproved,viewOnly,setViewOnly,upload,pending,examples,openExample}} ready={connection==='ready'} remove={i=>setFiles(old=>old.filter((_,j)=>j!==i))}/>}
    {page==='viewer'&&<Viewer scan={current} {...{index,step,heat,explain,explaining,go}} error={explainError}/>}
    {page==='results'&&<Results scan={current} {...{go,notes,setNotes,reviewed,setReviewed,saveReview,exportReport,exportPdf:()=>current&&downloadReviewPdf(current,notes,reviewed)}}/>}
    {page==='evaluation'&&<Evaluation {...{ev,manual,setManual,check,pending,evidence}} state={evaluationState} retry={loadEvaluation} exportEvidence={()=>{if(ev)download('NeuroScan-evaluation.json',{...ev,manual_reviews:manual,recorded_llm_review:evidence})}}/>}
    {page==='history'&&<>
     <PageHead eyebrow="WORKSPACE / HISTORY" title="Scan history" description="Compact review records are kept in this browser for 24 hours." actions={<Action secondary disabled={(!scans.length&&!proofs.length)||pending} onClick={()=>setDialog({title:'Clear saved review history?',run:()=>remove([...new Set([...scans.map(s=>s.id),...proofs.map(p=>p.id)])])})}>Clear all</Action>}/>
-    {(scans.length>0||proofs.length>0)?<Panel title="Scan history" subtitle="Current and previous session summaries · automatically expire after 24 hours"><div className="table-scroll"><table><thead><tr><th>Scan</th><th>Session</th><th>Status</th><th>Summary</th><th>Images</th><th>Flagged</th><th>Expires</th><th>Actions</th></tr></thead><tbody>
-     {scans.map(s=><tr key={'current-'+s.id}><td>{s.source}</td><td><span className="badge">Current session</span></td><td>{s.reviewed?'Reviewed':s.facts.analyzed?'Analyzed':'Viewer only'}</td><td className="history-proof-summary">{s.summary||'No summary available'}</td><td>{s.facts.total} / {s.facts.analyzed}</td><td>{s.facts.flagged}</td><td>{new Date((proofs.find(p=>p.id===s.id)?.expiresAt)||Date.now()+24*60*60*1000).toLocaleString()}</td><td><div className="table-actions"><button onClick={()=>selectScan(s)}>Open</button><button disabled={pending} onClick={()=>setDialog({title:'Remove scan history?',run:()=>remove([s.id])})}>Remove</button></div></td></tr>)}
-     {proofs.filter(p=>!scans.some(s=>s.id===p.id)).map(p=><tr key={'previous-'+p.id}><td>{p.source}</td><td><span className="badge">Previous session</span></td><td>{p.reviewed?'Reviewed':'Saved summary'}</td><td className="history-proof-summary">{p.summary||'No summary available'}</td><td>{p.total} / {p.analyzed}</td><td>{p.flagged}{p.flaggedIndices.length>0&&<small> · images {p.flaggedIndices.join(', ')}</small>}</td><td>{new Date(p.expiresAt).toLocaleString()}</td><td><button disabled={pending} onClick={()=>setDialog({title:'Remove saved history?',run:()=>remove([p.id])})}>Remove</button></td></tr>)}
-    </tbody></table></div><p className="fine-print">History keeps summary and counts only. MRI images and full slice data are not saved.</p></Panel>:<Empty icon="clock" title="No session scans" description="Imported scans will appear here. Compact session summaries will remain visible here for 24 hours after an application restart." action={<Action icon="upload" onClick={()=>go('upload')}>Import MRI</Action>}/>}
+    {(scans.length>0||proofs.length>0)?<HistoryTable scans={scans} proofs={proofs} pending={pending} selectScan={selectScan} requestRemove={id=>setDialog({title:"Remove saved history?",run:()=>remove([id])})}/>:<Empty icon="clock" title="No session scans" description="Imported scans will appear here. Compact session summaries will remain visible here for 24 hours after an application restart." action={<Action icon="upload" onClick={()=>go('upload')}>Import MRI</Action>}/>}
    </>}
    {page==='responsible'&&<>
     <PageHead eyebrow="RESEARCH / RESPONSIBLE USE" title="Responsible AI" description="Intended use, limitations and independent verification."/>
+    <div className="responsible-alert" role="note"><Icon name="info"/><div><b>{status?.disclaimer||'Research use only. Model scores are not diagnoses. Independently review every image.'}</b><p>Do not use this application to make clinical decisions.</p></div></div>
     <div className="responsible-grid">
-     {[['Intended use',status?.disclaimer||'Research only. Scores are not diagnoses. Independently review every image.'],['Model limitations','The classifier was trained on image-level tumor-associated labels. It cannot identify lesion boundaries, diagnose a condition or detect every abnormality.'],['Data handling','Use approved, de-identified research images only. Scans are held temporarily in local memory. Check images for burned-in identifiers.'],['Evaluation scope','Held-out testing is image-level. Patient-level independence and clinical performance have not been established.']].map(([title,desc])=><Panel key={title} title={title}><p>{desc}</p></Panel>)}
+     {[
+      ['Model limitations','The classifier was trained on image-level tumor-associated labels. It cannot identify lesion boundaries, diagnose a condition or detect every abnormality.'],
+      ['Data handling','Use approved, de-identified research images only. Scans are held temporarily in local memory. Check images for burned-in identifiers.'],
+      ['Evaluation scope','Held-out testing is image-level. Patient-level independence and clinical performance have not been established.']
+     ].map(([title,desc])=><details className="responsible-detail" key={title}><summary>{title}<span aria-hidden="true">+</span></summary><p>{desc}</p></details>)}
     </div>
    </>}
+   </m.div></AnimatePresence></LazyMotion>
   </main>
   <footer className="app-footer"><span>NeuroScan Research Studio</span><span>Research use only · Independent review required</span></footer>
   <Confirm item={dialog} close={()=>setDialog(null)}/>

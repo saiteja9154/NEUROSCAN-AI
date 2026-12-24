@@ -1,4 +1,5 @@
 import React,{useState} from 'react';
+import {ResponsiveContainer,PieChart,Pie,Cell,Tooltip} from 'recharts';
 import {Icon,PageHead,Panel,Action,Empty,percent} from './ui';
 
 function MetricCard({label,value,description,accent}){
@@ -21,12 +22,13 @@ function Matrix({m}){
  </Panel>;
 }
 function Split({ev}){
- const entries=Object.entries(ev.metadata.counts).map(([label,counts])=>({label,n:Object.values(counts).reduce((a,b)=>a+b,0)}));
+ const colors=['#4f46e5','#0f766e','#dc2626','#64748b'];
+ const entries=Object.entries(ev.metadata.counts).map(([label,counts],i)=>({label,n:Object.values(counts).reduce((a,b)=>a+b,0),color:colors[i%colors.length]}));
  const total=entries.reduce((n,x)=>n+x.n,0);
  return <Panel title="Dataset partition" subtitle="Image counts by split" className="split-panel">
   <div className="split-total"><strong>{total.toLocaleString()}</strong><span>total images</span></div>
-  <div className="partition-bar" aria-label="Dataset partition proportions">{entries.map((x,i)=><i key={x.label} className={'partition-'+i} style={{width:(total?x.n/total*100:0)+'%'}}/>)}</div>
-  {entries.map((x,i)=><div className="partition-row" key={x.label}><span><i className={'partition-'+i}/>{x.label}</span><b>{x.n.toLocaleString()}</b></div>)}
+  <div className="partition-visual"><div className="partition-donut"><ResponsiveContainer width="100%" height={180}><PieChart><Pie data={entries} dataKey="n" nameKey="label" innerRadius={49} outerRadius={72} paddingAngle={2}>{entries.map(x=><Cell key={x.label} fill={x.color}/>)}</Pie><Tooltip formatter={v=>[Number(v).toLocaleString(),'Images']}/></PieChart></ResponsiveContainer></div>
+   <div className="partition-legend">{entries.map(x=><div className="partition-row" key={x.label}><span><i style={{background:x.color}}/>{x.label}</span><b>{x.n.toLocaleString()}</b></div>)}</div></div>
  </Panel>;
 }
 function Predictions({details}){

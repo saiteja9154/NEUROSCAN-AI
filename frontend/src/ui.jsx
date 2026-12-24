@@ -1,4 +1,5 @@
 import React from 'react';
+import {Activity,ArrowRight,BarChart3,Check,Clock,Download,Eye,FileText,Grid2X2,Info,Layers,Menu,ScanLine,Upload, X} from 'lucide-react';
 
 export const destinations=[
  ['overview','Overview','grid'],['upload','Upload MRI','upload'],
@@ -6,25 +7,10 @@ export const destinations=[
  ['evaluation','Evaluation','chart'],['history','Scan history','clock'],
  ['responsible','Responsible AI','info']
 ];
-const icons={
- grid:'M3 3h8v8H3z M13 3h8v8h-8z M3 13h8v8H3z M13 13h8v8h-8z',
- upload:'M12 16V3m-5 5 5-5 5 5 M4 15v6h16v-6',
- scan:'M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M8 12h8m-4-4v8',
- report:'M6 3h9l5 5v13H6z M14 3v6h6 M9 13h8m-8 4h6',
- chart:'M3 20h18M7 16v-5m5 5V4m5 12V8',
- clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 7v5l4 2',
- info:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 11v5 M12 8h.01',
- arrow:'M4 12h15m-6-6 6 6-6 6',
- download:'M12 3v12m-5-5 5 5 5-5 M4 17v4h16v-4',
- layers:'M12 3 2 8l10 5 10-5z M2 12l10 5 10-5M2 16l10 5 10-5',
- check:'M4 12l5 5L20 6',
- activity:'M2 12h5l3-8 4 16 3-8h5',
- menu:'M3 6h18M3 12h18M3 18h18',
- close:'M6 6l12 12M18 6 6 18',
- eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6'
-};
+const iconComponents={grid:Grid2X2,upload:Upload,scan:ScanLine,report:FileText,chart:BarChart3,clock:Clock,info:Info,arrow:ArrowRight,download:Download,layers:Layers,check:Check,activity:Activity,menu:Menu,close:X,eye:Eye};
 export function Icon({name,size=20,...props}){
- return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}><path d={icons[name]||icons.info}/></svg>;
+ const Component=iconComponents[name]||Info;
+ return <Component size={size} strokeWidth={1.8} aria-hidden="true" {...props}/>;
 }
 export function Brand(){
  return <div className="brand-lockup"><span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M7 27V9l11 18V9M23 11h7m-3.5-3.5v7" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"/></svg></span><span><b>NeuroScan</b><small>RESEARCH STUDIO</small></span></div>;

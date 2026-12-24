@@ -14,10 +14,10 @@ try{
   facts:{total:1,analyzed:1,flagged:1,unflagged:0},
   slices:[{index:1,score:0.9,flag:true,image:'data:image/png;base64,',quality_notes:[]}]};
  const cases=[
-  [Overview,{current:scan,scans:[scan],ev,go:noop},'Imaging workspace'],
+  [Overview,{current:scan,scans:[scan],ev,go:noop,openScan:noop},'Research dashboard'],
   [Upload,{files:[],choose:noop,remove:noop,approved:false,setApproved:noop,viewOnly:false,setViewOnly:noop,upload:noop,ready:true},'Import MRI series'],
   [Viewer,{scan,index:0,step:noop,explain:noop,go:noop},'Image viewport'],
-  [Results,{scan,go:noop,notes:'',setNotes:noop,setReviewed:noop,saveReview:noop,exportReport:noop},'Image review queue'],
+  [Results,{scan,go:noop,notes:'',setNotes:noop,setReviewed:noop,saveReview:noop,exportReport:noop},'Image 1 preview'],
   [Evaluation,{ev,state:'ready',manual:{},setManual:noop,check:noop,exportEvidence:noop},'Confusion matrix']
  ];
  for(const [Component,props,expected] of cases){

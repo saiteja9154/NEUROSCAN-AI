@@ -64,21 +64,14 @@ export function Upload({files,choose,remove,approved,setApproved,viewOnly,setVie
  </>;
 }
 
-const sensitivityPalettes={
- default:[[0,35,50,255],[.25,0,125,255],[.5,0,230,150],[.75,255,225,0],[1,255,35,20]],
- glioma:[[0,30,45,240],[.25,0,140,255],[.5,0,230,170],[.75,255,215,0],[1,255,35,20]],
- meningioma:[[0,70,35,190],[.25,130,65,245],[.5,220,75,215],[.75,255,125,95],[1,255,225,80]],
- pituitary:[[0,0,90,145],[.25,0,175,175],[.5,45,220,105],[.75,205,235,35],[1,255,125,20]],
- notumor:[[0,35,65,160],[.25,35,125,220],[.5,65,190,235],[.75,145,225,250],[1,235,250,255]]
-};
-export function Sensitivity({heat,palette='default'}){
+const sensitivityStops=[[0,28,73,156],[.25,25,113,224],[.5,40,205,211],[.75,255,205,54],[1,231,47,60]];
+export function Sensitivity({heat,opacity=.42}){
  const canvas=React.useRef(null);
  const peak=heat?Math.max(0,...heat.flat()):0;
  React.useEffect(()=>{
   const ctx=canvas.current?.getContext('2d');
-  if(!ctx||!heat?.length||!heat[0]?.length||peak<.005)return;
-  const size=256, pixels=ctx.createImageData(size,size), rows=heat.length, cols=heat[0].length;
-  const stops=sensitivityPalettes[palette]||sensitivityPalettes.default;
+  if(!ctx||!heat?.length||!heat[0]?.length||peak<.000001)return;
+  const size=512, pixels=ctx.createImageData(size,size), rows=heat.length, cols=heat[0].length;
   const clamp=(v,max)=>Math.max(0,Math.min(max,v));
   for(let y=0;y<size;y++)for(let x=0;x<size;x++){
    const gx=clamp((x+.5)*cols/size-.5,cols-1),gy=clamp((y+.5)*rows/size-.5,rows-1);
@@ -86,22 +79,22 @@ export function Sensitivity({heat,palette='default'}){
    const dx=gx-x0,dy=gy-y0;
    const v=(heat[y0][x0]*(1-dx)+heat[y0][x1]*dx)*(1-dy)+(heat[y1][x0]*(1-dx)+heat[y1][x1]*dx)*dy;
    const t=clamp(v/peak,1);
-   let k=0;while(k<stops.length-2&&t>stops[k+1][0])k++;
-   const lo=stops[k],hi=stops[k+1],mix=(t-lo[0])/(hi[0]-lo[0]),i=(y*size+x)*4;
+   let k=0;while(k<sensitivityStops.length-2&&t>sensitivityStops[k+1][0])k++;
+   const lo=sensitivityStops[k],hi=sensitivityStops[k+1],mix=(t-lo[0])/(hi[0]-lo[0]),i=(y*size+x)*4;
    for(let c=1;c<=3;c++)pixels.data[i+c-1]=Math.round(lo[c]+mix*(hi[c]-lo[c]));
-   pixels.data[i+3]=Math.round(255*(.22+.43*t));
+   pixels.data[i+3]=Math.round(255*.42*t);
   }
   ctx.putImageData(pixels,0,0);
- },[heat,peak,palette]);
- return heat&&peak>=.005?<canvas ref={canvas} className="heat-overlay" width="256" height="256" aria-hidden="true"/>:null;
+ },[heat,peak]);
+ return heat&&peak>=.000001?<canvas ref={canvas} className="heat-overlay" width="512" height="512" style={{opacity}} aria-label="AI Attention Region derived from model sensitivity"/>:null;
 }
 export function Viewer({scan,index,step,heat,explain,explaining,error,go}){
- const [compare,setCompare]=useState(false),[zoom,setZoom]=useState(100),[brightness,setBrightness]=useState(100),[contrast,setContrast]=useState(100),[filter,setFilter]=useState("all");
+ const [compare,setCompare]=useState(false),[zoom,setZoom]=useState(100),[brightness,setBrightness]=useState(100),[contrast,setContrast]=useState(100),[filter,setFilter]=useState("all"),[highlightVisible,setHighlightVisible]=useState(true),[opacity,setOpacity]=useState(42);
+ const safeIndex=scan?.slices?.length?Math.max(0,Math.min(index,scan.slices.length-1)):0;
+ const row=scan?.slices?.[safeIndex];
+ useEffect(()=>{if(row){setHighlightVisible(true);if(row.flag===true&&!heat&&!explaining)explain()}},[scan?.id,row?.index,row?.flag]);
  if(!scan||!scan.slices?.length)return <Empty title="No active scan" description="Import a research MRI series to open the viewer." action={<Action onClick={()=>go('upload')}>Upload MRI</Action>}/>;
- const safeIndex=Math.max(0,Math.min(index,scan.slices.length-1));
- const row=scan.slices[safeIndex],peak=heat?Math.max(0,...heat.flat()):0;
- const sourceClass=scan.source?.match(/^Official held-out image • (glioma|meningioma|pituitary|notumor)$/i)?.[1]?.toLowerCase();
- const palette=sourceClass||'default';
+ const peak=heat?Math.max(0,...heat.flat()):0;
  return <>
   <PageHead eyebrow="WORKSPACE / IMAGE VIEWER" title="MRI viewer" description={scan.source} actions={<Action secondary icon="report" onClick={()=>go('results')}>Analysis results</Action>}/>
   <div className="viewer-layout">
@@ -110,11 +103,13 @@ export function Viewer({scan,index,step,heat,explain,explaining,error,go}){
     <div className="viewer-mode"><button className={!compare?'mode-active':''} onClick={()=>setCompare(false)}>Single image</button><button className={compare?'mode-active':''} disabled={row.score==null} onClick={()=>{setCompare(true);if(!heat&&!explaining)explain()}}>Compare sensitivity</button></div>
     <div className={compare?'viewport comparison-viewport':'viewport'} style={{'--image-zoom':zoom/100,'--image-brightness':brightness+'%','--image-contrast':contrast+'%'}}>
      {compare?<><div className="comparison-pane"><small>Original image</small><div className="image-plane"><img src={row.image} alt={'Original MRI image '+row.index}/></div></div>
-      <div className="comparison-pane"><small>Model sensitivity</small><div className="image-plane"><img src={row.image} alt={'MRI image with sensitivity overlay '+row.index}/><Sensitivity heat={heat} palette={palette}/></div>{!heat&&<small>{explaining?'Calculating…':'Select sensitivity to calculate'}</small>}</div></>:
-      <div className="image-plane"><img src={row.image} alt={'MRI image '+row.index}/><Sensitivity heat={heat} palette={palette}/></div>}
+      <div className="comparison-pane"><small>AI Attention Region</small><div className="image-plane"><img src={row.image} alt={'MRI image with AI attention overlay '+row.index}/>{highlightVisible&&<Sensitivity heat={heat} opacity={opacity/100}/>}</div>{!heat&&<small>{explaining?'Calculating…':'Sensitivity explanation unavailable'}</small>}</div></>:
+      <div className="image-plane"><img src={row.image} alt={'MRI image '+row.index}/>{highlightVisible&&heat&&<><Sensitivity heat={heat} opacity={opacity/100}/><span className="attention-region-label">AI Attention Region</span></>}</div>}
     </div>
     <div className="viewer-tools">
      {[['Zoom',zoom,setZoom,50,200,10],['Brightness',brightness,setBrightness,50,150,5],['Contrast',contrast,setContrast,50,180,5]].map(([name,value,setValue,min,max,stepSize])=><label key={name}>{name}<input aria-label={name} type="range" min={min} max={max} step={stepSize} value={value} onChange={e=>setValue(+e.target.value)}/><span>{value}%</span></label>)}
+     {row.score!=null&&<label className="highlight-toggle"><input type="checkbox" aria-label="AI highlighting" checked={highlightVisible} onChange={e=>{const enabled=e.target.checked;setHighlightVisible(enabled);if(enabled&&!heat&&!explaining)explain()}}/>AI highlighting</label>}
+     {row.score!=null&&<label>Highlight opacity<input aria-label="Highlight opacity" type="range" min="10" max="75" step="5" value={opacity} onChange={e=>setOpacity(+e.target.value)}/><span>{opacity}%</span></label>}
      <button onClick={()=>{setZoom(100);setBrightness(100);setContrast(100)}}>Reset view</button>
     </div>
     <div className="console-controls"><button disabled={!safeIndex} onClick={()=>step(safeIndex-1)}>Previous</button><input aria-label="Select image" type="range" min="0" max={scan.slices.length-1} value={safeIndex} onChange={e=>step(+e.target.value)}/><button disabled={safeIndex===scan.slices.length-1} onClick={()=>step(safeIndex+1)}>Next</button></div>
@@ -122,10 +117,12 @@ export function Viewer({scan,index,step,heat,explain,explaining,error,go}){
    <Panel title="Image assessment" subtitle="Current image">
     <span className={'badge '+(row.flag?'amber':'')}>{row.flag==null?'Not analyzed':row.flag?'Flagged for review':'Unflagged'}</span>
     <div className="big-score">{row.score==null?'—':row.score.toFixed(3)}</div><p>Uncalibrated model score · threshold {scan.threshold?.toFixed(2)??'—'}</p>
-    <Action secondary icon="eye" disabled={explaining||row.score==null} onClick={explain}>{explaining?'Calculating…':heat?'Hide sensitivity overlay':'Inspect model sensitivity'}</Action>
+    <Action secondary icon="eye" disabled={explaining||row.score==null} onClick={()=>{setHighlightVisible(v=>!v);if(!highlightVisible&&!heat&&!explaining)explain()}}>{explaining?'Calculating…':highlightVisible?'Hide AI highlighting':'Show AI highlighting'}</Action>
     {error&&<div className="alert" role="alert">{error}</div>}
-    {heat&&<div className="legend"><i/>{peak>=.005?(sourceClass?'Example source palette · '+sourceClass+' · relative sensitivity':'Interpolated sensitivity · blue low, red high'):'No tiles exceed display threshold'}</div>}
-    <p className="fine-print">Sensitivity maps show score changes when tiles are masked. They do not locate abnormal tissue or establish a diagnosis.</p>
+    {row.flag===true&&<div className="legend"><i/>Flagged for review · AI Attention Region</div>}
+    {row.flag===false&&<div className="legend">Unflagged · below the model review threshold</div>}
+    {heat&&<div className="legend">Relative score sensitivity · warmer color indicates greater model response</div>}
+    <p className="fine-print">AI Attention Region shows how masking each image region changed this model’s score. It is not a confirmed tumour location, lesion segmentation or diagnosis.</p>
     {row.quality_notes?.map(n=><p className="fine-print" key={n}>{n}</p>)}
    </Panel>
   </div>

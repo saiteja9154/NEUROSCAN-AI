@@ -98,7 +98,7 @@ def explain(scan_id:str,index:int):
     with LOCK: s=SCANS.get(scan_id)
     if not s:raise HTTPException(404,'Scan expired. Reload image.')
     if not s['model'] or not 1<=index<=len(s['images']):raise HTTPException(400,'Prediction unavailable or invalid index.')
-    return {'heat':s['model'].explain(s['images'][index-1]),'method':'Absolute score change under tile occlusion. Not a lesion map.'}
+    return {'heat':s['model'].explain(s['images'][index-1]),'method':'16x16 absolute score change under median-tile occlusion. Not a lesion map.'}
 @app.delete('/api/scans/{scan_id}')
 def delete(scan_id:str):
     with LOCK:SCANS.pop(scan_id,None)

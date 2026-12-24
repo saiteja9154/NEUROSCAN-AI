@@ -42,7 +42,7 @@ flowchart LR
         MW["Safety Middleware (TrustedHost, CORS, Local Origin, Size Guard)"]
         API["REST Endpoints (/api/*)"]
         IMG["imaging.py (JPEG/PNG/BMP/TIFF · NIfTI-1 · DICOM)"]
-        CLF["classifier.py (pool-gradient-v2 · 1,542 features + 8x8 occlusion)"]
+        CLF["classifier.py (pool-gradient-v2 · 1,542 features + 16x16 occlusion sensitivity)"]
         REV["review.py (Facts · Draft Summary · Metrics · Rubric 1.0)"]
         CACHE["In-Memory Scan Cache (max 4 slots, 1h TTL)"]
         DIST["Static Frontend (frontend/dist)"]
@@ -80,7 +80,7 @@ flowchart LR
    - `64×64` image gradient magnitude/orientation histograms across `8×8` blocks, 8 unsigned bins `[0, π)`, L2-normalized (`512` features)
    - 5 intensity quantiles (`10%, 25%, 50%, 75%, 90%`) + standard deviation (`6` features)
 4. **Classification:** Standardize with training-split mean/scale, apply linear weights + bias, clip logit to `[-60, 60]`, pass through sigmoid for an **uncalibrated score**. Flag if `score >= threshold` (`0.75`).
-5. **Explainability (on demand):** `8×8` grid occlusion sensitivity — replaces each tile with the image median intensity and records `|base_score - occluded_score|`. This is model sensitivity, **not** lesion segmentation.
+5. **Explainability:** For flagged images, the viewer automatically computes a `16×16` occlusion sensitivity map. Each tile is replaced with the image median and the absolute change in the actual classifier score is recorded. The transparent display can be toggled and its opacity adjusted. This is model sensitivity, **not** lesion segmentation or a confirmed tumour location.
 6. **Summary & Session Storage:** Generates a deterministic fact-grounded draft summary (`review.py`), stores raw arrays in RAM (max 4 scan slots, 30s background cleanup sweep, 1-hour expiry), and returns 640px max base64 PNG thumbnails.
 
 ---
@@ -118,7 +118,7 @@ NeuroScan-FullStack/
 | `POST` | `/api/scans` | Multipart upload (`files[]`, `approved=true`, `view_only=false\|true`); returns scan + thumbnails + summary |
 | `GET` | `/api/examples` | Lists bundled held-out examples from `backend/data/examples/index.json` |
 | `POST` | `/api/examples/{example_id}` | Runs inference on a bundled example (`glioma`, `meningioma`, `pituitary`, `notumor`) |
-| `POST` | `/api/scans/{scan_id}/explain/{index}` | Computes `8×8` occlusion sensitivity heatmap for 1-based slice `index` |
+| `POST` | `/api/scans/{scan_id}/explain/{index}` | Computes `16×16` occlusion sensitivity heatmap for 1-based slice `index` |
 | `DELETE` | `/api/scans/{scan_id}` | Deletes scan from in-memory cache immediately |
 | `GET` | `/api/evaluation` | Returns `backend/models/evaluation.json` when its `model_id` matches the classifier |
 | `GET` | `/api/summary-evidence` | Returns `docs/summary_judge_session.json` when `model_id` and sample drafts match |

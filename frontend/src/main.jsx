@@ -108,7 +108,7 @@ function App(){
  }
  function step(i){if(!current)return;setIndex(Math.max(0,Math.min(current.slices.length-1,i)));setHeat(null);setExplainError('')}
  async function explain(){
-  setExplainError('');if(heat){setHeat(null);return}
+  setExplainError('');if(heat||explaining)return;
   const id=selected,i=index;setExplaining(true);
   try{const h=await request('scans/'+id+'/explain/'+(i+1),{method:'POST'});if(cursor.current.selected===id&&cursor.current.index===i)setHeat(h.heat)}
   catch(e){setExplainError(e.message+' Reload the scan if the session expired.')}finally{setExplaining(false)}

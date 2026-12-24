@@ -29,10 +29,13 @@ class Classifier:
     def score(self,a):
         z=np.clip(((descriptor(a)-self.mean)/self.scale)@self.w+self.b,-60,60)
         return float(1/(1+np.exp(-z)))
-    def explain(self,a):
-        base=self.score(a);heat=np.zeros((8,8));yy=np.linspace(0,a.shape[0],9,dtype=int);xx=np.linspace(0,a.shape[1],9,dtype=int)
-        for i in range(8):
-            for j in range(8):
-                copy=a.copy();copy[yy[i]:yy[i+1],xx[j]:xx[j+1]]=np.median(a)
+    def explain(self,a,grid_size=16):
+        """Measure each region's effect on the actual model score by occlusion."""
+        if not isinstance(grid_size,int) or not 4<=grid_size<=32:raise ValueError('grid_size must be between 4 and 32.')
+        base=self.score(a);heat=np.zeros((grid_size,grid_size));yy=np.linspace(0,a.shape[0],grid_size+1,dtype=int);xx=np.linspace(0,a.shape[1],grid_size+1,dtype=int)
+        replacement=float(np.median(a))
+        for i in range(grid_size):
+            for j in range(grid_size):
+                copy=a.copy();copy[yy[i]:yy[i+1],xx[j]:xx[j+1]]=replacement
                 heat[i,j]=abs(base-self.score(copy))
         return heat.round(6).tolist()

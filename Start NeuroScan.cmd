@@ -19,7 +19,7 @@ echo Installing application dependencies. Internet access is needed for this ste
 ".venv\Scripts\python.exe" -m pip install -r backend\requirements.txt
 if errorlevel 1 goto failed
 :launch
-".venv\Scripts\python.exe" launch.py
+".venv\Scripts\python.exe" scripts\launch.py
 if errorlevel 1 goto failed
 exit /b 0
 :failed

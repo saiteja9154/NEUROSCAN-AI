@@ -49,10 +49,10 @@ flowchart LR
     end
 
     subgraph Artifacts["Local Files"]
-        MOD["models/classifier.json"]
-        EVAL["models/evaluation.json"]
-        MAN["models/split_manifest.csv"]
-        EX["data/examples/ (4 held-out JPEGs)"]
+        MOD["backend/models/classifier.json"]
+        EVAL["backend/models/evaluation.json"]
+        MAN["backend/models/split_manifest.csv"]
+        EX["backend/data/examples/ (4 held-out JPEGs)"]
         EVID["docs/summary_judge_session.json"]
     end
 
@@ -92,45 +92,20 @@ NeuroScan-FullStack/
 ├── backend/
 │   ├── main.py                      # FastAPI app, middleware, API routes, static serving
 │   ├── train.py                     # Reproducible dataset ingest, dedup, split, train, eval
-│   ├── evaluate_holdout.py          # Artifact consistency audit (writes docs/holdout_audit.json)
+│   ├── evaluate_holdout.py          # Artifact consistency audit
 │   ├── record_codex_review.py       # Records template rubric review evidence
 │   ├── requirements.txt             # Python dependency constraints
-│   ├── neuroscan/
-│   │   ├── classifier.py            # Feature descriptor (1,542), model loader, occlusion map
-│   │   ├── imaging.py               # Decode/normalize JPEG/PNG/BMP/TIFF, NIfTI-1, DICOM
-│   │   └── review.py                # Fact aggregation, draft template, metrics, Rubric 1.0 checks
-│   └── tests/
-│       ├── test_system.py           # Core API, model, split integrity, origin guard tests
-│       └── test_upload_workflow.py  # Multi-image upload, viewer-only, low-contrast, evidence tests
-├── frontend/
-│   ├── index.html
-│   ├── package.json                 # React 19 + Vite 6
-│   ├── vite.config.js               # Dev server on 127.0.0.1:5173 proxying /api -> :8000
-│   ├── dist/                        # Prebuilt production bundle served by FastAPI
-│   ├── src/
-│   │   ├── main.jsx                 # App shell, routing, state, API client
-│   │   ├── pages.jsx                # Overview, Upload, Viewer, Results views
-│   │   ├── evaluation.jsx           # Metrics, confusion matrix, predictions, rubric UI
-│   │   ├── ui.jsx                   # Shared icons, navigation definitions, layout primitives
-│   │   └── styles.css               # Application styling
-│   └── tests/
-│       ├── browser_smoke.py
-│       └── render-smoke.mjs
-├── data/
-│   ├── README.md
-│   └── examples/                    # 4 held-out JPEGs + provenance index.json
-├── models/
-│   ├── classifier.json              # Serialized weights, scaler stats, threshold, metadata
-│   ├── evaluation.json              # Held-out & validation metrics, subgroups, 994 predictions
-│   └── split_manifest.csv           # Path, class, label, SHA-256, split, duplicate_group
-├── docs/
-│   ├── EVALUATION.md                # Evaluation notes & provenance log
-│   ├── holdout_audit.json           # Verified manifest/prediction consistency audit
-│   └── summary_judge_session.json   # Recorded LLM textual review for 12 sampled summaries
-├── launch.py                        # Starts uvicorn (8000 or 5173) and opens browser
-├── setup.ps1                        # Creates .venv and installs backend requirements
-├── start.ps1                        # Starts uvicorn on 127.0.0.1:8000
-└── Start NeuroScan.cmd              # One-click Windows launcher
+│   ├── neuroscan/                   # Imaging, classifier, and review logic
+│   ├── tests/                       # Backend API and workflow tests
+│   ├── data/                        # Bundled examples and ignored local training data
+│   └── models/                      # Classifier and evaluation artifacts
+├── frontend/                       # React application, tests, and packaged build
+├── docs/                           # Evaluation and provenance records
+├── scripts/                        # Local setup and launch helpers
+├── .env.example
+├── .gitignore
+├── README.md
+└── Start NeuroScan.cmd             # One-click Windows launcher
 ```
 
 ---
@@ -141,11 +116,11 @@ NeuroScan-FullStack/
 |---|---|---|
 | `GET` | `/api/status` | Model metadata, `model_id`, threshold, evaluation/example availability, disclaimer |
 | `POST` | `/api/scans` | Multipart upload (`files[]`, `approved=true`, `view_only=false\|true`); returns scan + thumbnails + summary |
-| `GET` | `/api/examples` | Lists bundled held-out examples from `data/examples/index.json` |
+| `GET` | `/api/examples` | Lists bundled held-out examples from `backend/data/examples/index.json` |
 | `POST` | `/api/examples/{example_id}` | Runs inference on a bundled example (`glioma`, `meningioma`, `pituitary`, `notumor`) |
 | `POST` | `/api/scans/{scan_id}/explain/{index}` | Computes `8×8` occlusion sensitivity heatmap for 1-based slice `index` |
 | `DELETE` | `/api/scans/{scan_id}` | Deletes scan from in-memory cache immediately |
-| `GET` | `/api/evaluation` | Returns `models/evaluation.json` when `model_id` matches active `classifier.json` |
+| `GET` | `/api/evaluation` | Returns `backend/models/evaluation.json` when its `model_id` matches the classifier |
 | `GET` | `/api/summary-evidence` | Returns `docs/summary_judge_session.json` when `model_id` and sample drafts match |
 | `POST` | `/api/judge/{sample_id}` | Sends structured facts + draft + rubric to local Ollama (`/api/generate`) |
 | `GET` | `/` | Serves `frontend/dist/index.html` (assets mounted at `/assets`) |
@@ -166,9 +141,9 @@ NeuroScan-FullStack/
 - **Partition:** 7-fold `StratifiedGroupKFold(random_state=42)` — 5 train folds, 1 validation fold, 1 test fold. Zero duplicate-group overlap across splits.
 - **Model:** `StandardScaler` (fit on train only) → `LogisticRegression(max_iter=1200, class_weight='balanced', C=0.15, random_state=42)`.
 - **Threshold:** `0.75` selected on validation F1 across 37 grid values in `[0.05, 0.95]`.
-- **Active Artifact:** `model_id = aaebca86a121` (`models/classifier.json`).
+- **Active Artifact:** `model_id = aaebca86a121` (`backend/models/classifier.json`).
 
-### Partition & Recorded Metrics (`models/evaluation.json`)
+### Partition & Recorded Metrics (`backend/models/evaluation.json`)
 
 | Split | Images | Duplicate Groups | Glioma | Meningioma | Pituitary | No Tumor |
 |---|---:|---:|---:|---:|---:|---:|
@@ -213,7 +188,7 @@ Run commands from inside `NeuroScan-FullStack/`.
 
 ### First-Time Setup
 ```powershell
-.\setup.ps1
+.\scripts\setup.ps1
 ```
 Or manually:
 ```powershell
@@ -224,13 +199,13 @@ Use `py -3.12` if Python 3.12 is installed.
 
 ### Run the App (API + Prebuilt Frontend)
 ```powershell
-.\start.ps1
+.\scripts\start.ps1
 ```
 Or directly:
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn main:app --app-dir backend --host 127.0.0.1 --port 8000
 ```
-Open **http://127.0.0.1:8000**. (Alternative: double-click `Start NeuroScan.cmd` to auto-launch via `launch.py`.)
+Open **http://127.0.0.1:8000**. (Alternative: double-click `Start NeuroScan.cmd` to auto-launch via `scripts/launch.py`.)
 
 ### Frontend Dev Mode (Optional, Hot Reload)
 Keep the backend running on port `8000`, then in a second terminal:
@@ -260,8 +235,8 @@ Pop-Location
 .\.venv\Scripts\python.exe backend\evaluate_holdout.py
 
 # Clone exact official dataset and retrain
-git clone https://github.com/Sanvitha174/Mars-Shot-X-Dataset-.git data/official
-git -C data/official checkout 35877710cd66c2dfb1cf577fdd0c3b4a61b1d083
+git clone https://github.com/Sanvitha174/Mars-Shot-X-Dataset-.git backend/data/official
+git -C backend/data/official checkout 35877710cd66c2dfb1cf577fdd0c3b4a61b1d083
 .\.venv\Scripts\python.exe backend\train.py
 ```
 
@@ -290,7 +265,7 @@ git -C data/official checkout 35877710cd66c2dfb1cf577fdd0c3b4a61b1d083
 
 | Issue | Fix |
 |---|---|
-| `Model unavailable` (503) | Ensure `models/classifier.json` exists and matches `VERSION='pool-gradient-v2'`. |
+| `Model unavailable` (503) | Ensure `backend/models/classifier.json` exists and matches `VERSION='pool-gradient-v2'`. |
 | Port `8000` busy | Stop the previous Uvicorn/NeuroScan process; Vite proxy expects `127.0.0.1:8000`. |
 | PowerShell blocks `npm` | Run `npm.cmd ci` / `npm.cmd run dev` instead of `npm`. |
 | Ollama judge returns `503` | Confirm Ollama is running on `127.0.0.1:11434` and the model in `NEUROSCAN_OLLAMA_MODEL` is pulled. |

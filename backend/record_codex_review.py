@@ -10,7 +10,7 @@ from pathlib import Path
 from neuroscan.review import draft, RUBRIC
 
 root = Path(__file__).resolve().parents[1]
-report = json.loads((root / 'models/evaluation.json').read_text(encoding='utf8'))
+report = json.loads((root / 'backend/models/evaluation.json').read_text(encoding='utf8'))
 samples = []
 for sample in report['samples']:
     f = sample['facts']

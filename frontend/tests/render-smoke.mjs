@@ -9,7 +9,7 @@ const noop=()=>{};
 try{
  const {Overview,Upload,Viewer,Results}=await server.ssrLoadModule('/src/pages.jsx');
  const {Evaluation}=await server.ssrLoadModule('/src/evaluation.jsx');
- const ev=JSON.parse(await readFile(new URL('../../models/evaluation.json',import.meta.url),'utf8'));
+ const ev=JSON.parse(await readFile(new URL('../../backend/models/evaluation.json',import.meta.url),'utf8'));
  const scan={id:'test',source:'Research scan',threshold:0.75,summary:'Research summary',
   facts:{total:1,analyzed:1,flagged:1,unflagged:0},
   slices:[{index:1,score:0.9,flag:true,image:'data:image/png;base64,',quality_notes:[]}]};

@@ -17,7 +17,7 @@ class Checks(unittest.TestCase):
         self.assertEqual(self.client.delete('/api/scans/'+s['id']).status_code,200)
         self.assertEqual(self.client.post(f"/api/scans/{s['id']}/explain/1").status_code,404)
     def test_upload(self):
-        data=(ROOT/'data/examples/notumor.jpg').read_bytes()
+        data=(ROOT/'backend/data/examples/notumor.jpg').read_bytes()
         f={'files':('image.jpg',data,'image/jpeg')}
         self.assertEqual(self.client.post('/api/scans',files=f,data={'approved':'false'}).status_code,400)
         r=self.client.post('/api/scans',files=f,data={'approved':'true','view_only':'true'});self.assertEqual(r.status_code,200)
@@ -28,7 +28,7 @@ class Checks(unittest.TestCase):
         self.assertEqual(metrics([x['label'] for x in d],[x['flag'] for x in d]),e['metrics'])
         self.assertEqual(e['model_id'],model().id)
         groups={}
-        with (ROOT/'models/split_manifest.csv').open(encoding='utf8',newline='') as f:
+        with (ROOT/'backend/models/split_manifest.csv').open(encoding='utf8',newline='') as f:
             for r in csv.DictReader(f):
                 key=r['duplicate_group'];self.assertTrue(key not in groups or groups[key]==r['split']);groups[key]=r['split']
     def test_summary(self):

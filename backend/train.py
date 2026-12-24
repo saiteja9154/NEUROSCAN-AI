@@ -77,4 +77,4 @@ def run(data,models,report):
     out=dict(metrics=metrics(y[te],pred),model_id=hashlib.sha256(model.read_bytes()).hexdigest()[:12],metadata=meta,threshold=threshold,validation=metrics(y[va],val>=threshold),details=details,subgroups=sub,samples=samples,rubric=RUBRIC,rubric_version='1.0',method='Five of seven stratified duplicate-group folds train, one validates threshold, one tests. All images originate in official Training folder. No verified patient identifiers; not clinical performance.')
     Path(report).write_text(json.dumps(out,indent=2),encoding='utf8');print(json.dumps(out['metrics']),flush=True)
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--data',default=ROOT/'data/official');p.add_argument('--models',default=ROOT/'models');p.add_argument('--report',default=ROOT/'models/evaluation.json');a=p.parse_args();run(a.data,a.models,a.report)
+    p=argparse.ArgumentParser();p.add_argument('--data',default=ROOT/'backend/data/official');p.add_argument('--models',default=ROOT/'backend/models');p.add_argument('--report',default=ROOT/'backend/models/evaluation.json');a=p.parse_args();run(a.data,a.models,a.report)

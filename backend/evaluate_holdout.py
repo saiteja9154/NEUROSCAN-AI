@@ -11,9 +11,9 @@ from pathlib import Path
 from neuroscan.review import metrics
 
 root = Path(__file__).resolve().parents[1]
-model_id = hashlib.sha256((root / 'models/classifier.json').read_bytes()).hexdigest()[:12]
-evaluation = json.loads((root / 'models/evaluation.json').read_text(encoding='utf8'))
-with (root / 'models/split_manifest.csv').open(encoding='utf8', newline='') as f:
+model_id = hashlib.sha256((root / 'backend/models/classifier.json').read_bytes()).hexdigest()[:12]
+evaluation = json.loads((root / 'backend/models/evaluation.json').read_text(encoding='utf8'))
+with (root / 'backend/models/split_manifest.csv').open(encoding='utf8', newline='') as f:
     rows = list(csv.DictReader(f))
 assert evaluation['model_id'] == model_id, 'Model and evaluation differ'
 assert len({r['path'] for r in rows}) == len(rows), 'Duplicate manifest paths'

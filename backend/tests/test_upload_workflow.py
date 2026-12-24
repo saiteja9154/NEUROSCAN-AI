@@ -17,7 +17,7 @@ class UploadWorkflowTests(unittest.TestCase):
 
     def test_manual_multi_image_analysis(self):
         names = ['glioma', 'notumor', 'pituitary']
-        files = [('files', (name + '.jpg', (ROOT / 'data/examples' / (name + '.jpg')).read_bytes(), 'image/jpeg')) for name in names]
+        files = [('files', (name + '.jpg', (ROOT / 'backend/data/examples' / (name + '.jpg')).read_bytes(), 'image/jpeg')) for name in names]
         response = self.client.post('/api/scans', files=files, data={'approved': 'true', 'view_only': 'false'})
         self.assertEqual(response.status_code, 200, response.text)
         scan = response.json()
@@ -25,7 +25,7 @@ class UploadWorkflowTests(unittest.TestCase):
         self.assertEqual(scan['facts']['flagged'] + scan['facts']['unflagged'], 3)
         classifier = model()
         for row, name in zip(scan['slices'], sorted(names)):
-            raw = (ROOT / 'data/examples' / (name + '.jpg')).read_bytes()
+            raw = (ROOT / 'backend/data/examples' / (name + '.jpg')).read_bytes()
             expected = classifier.score(decode(name + '.jpg', raw)[0])
             self.assertAlmostEqual(row['score'], expected)
             self.assertEqual(row['flag'], expected >= classifier.threshold)
@@ -33,7 +33,7 @@ class UploadWorkflowTests(unittest.TestCase):
         self.client.delete('/api/scans/' + scan['id'])
 
     def test_viewer_only_is_explicit(self):
-        raw = (ROOT / 'data/examples/notumor.jpg').read_bytes()
+        raw = (ROOT / 'backend/data/examples/notumor.jpg').read_bytes()
         response = self.client.post('/api/scans', files={'files': ('image.jpg', raw, 'image/jpeg')}, data={'approved': 'true', 'view_only': 'true'})
         self.assertEqual(response.status_code, 200)
         scan = response.json()
@@ -42,7 +42,7 @@ class UploadWorkflowTests(unittest.TestCase):
         self.client.delete('/api/scans/' + scan['id'])
 
     def test_missing_model_is_reported(self):
-        raw = (ROOT / 'data/examples/notumor.jpg').read_bytes()
+        raw = (ROOT / 'backend/data/examples/notumor.jpg').read_bytes()
         with patch('main.model', return_value=None):
             response = self.client.post('/api/scans', files={'files': ('image.jpg', raw, 'image/jpeg')}, data={'approved': 'true'})
         self.assertEqual(response.status_code, 503)
